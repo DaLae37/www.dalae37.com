@@ -354,7 +354,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .home-team-card-placeholder--samsunglions { border-top-color: #0b5fa5; }
 .home-team-card-placeholder--fcseoul { border-top-color: #c8102e; }
 
-.profile-details, .operation-list, .infrastructure-list {
+.profile-details, .operation-list {
   margin: 0;
   padding: .25rem 1.25rem;
   border: 1px solid var(--line);
@@ -390,7 +390,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-weight: 500;
   line-height: 1.5;
 }
-.profile-row:last-child, .infrastructure-row:last-child { border-bottom: 0; }
+.profile-row:last-child { border-bottom: 0; }
 .profile-links-section { margin-top: 1.25rem; }
 .profile-links-section h2, .document-header h2, .infrastructure-section h2 {
   margin: 0;
@@ -645,18 +645,31 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .infrastructure-section + .infrastructure-section { margin-top: 2.5rem; }
 .infrastructure-section-heading { margin-bottom: 1rem; }
 .infrastructure-section-heading p { margin: .5rem 0 0; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
-.infrastructure-row {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr) auto;
-  gap: .75rem 1.25rem;
-  align-items: start;
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--line);
+.infrastructure-flow, .infrastructure-table {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .625rem;
+  background: var(--surface);
 }
-.infrastructure-row dt { min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
-.infrastructure-row dt span { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
-.infrastructure-row dd { margin: 0; overflow-wrap: anywhere; }
-.infrastructure-status { color: var(--muted); font-size: .875rem; white-space: nowrap; }
+.infrastructure-flow { overflow: hidden; }
+.infrastructure-flow figcaption, .infrastructure-flow details { padding: .875rem 1rem; }
+.infrastructure-flow figcaption { border-bottom: 1px solid var(--line); }
+.infrastructure-flow details { border-top: 1px solid var(--line); }
+.infrastructure-flow summary { cursor: pointer; }
+.infrastructure-flow ol { padding-left: 1.5rem; margin: .75rem 0 0; }
+.infrastructure-diagram { overflow-x: auto; background: #fff; }
+.infrastructure-diagram img { display: block; width: 100%; min-width: 42rem; max-width: 44.3125rem; margin-inline: auto; }
+.infrastructure-table { border-spacing: 0; text-align: left; overflow: hidden; }
+.infrastructure-table th, .infrastructure-table td { padding: .75rem 1rem; }
+.infrastructure-table thead { background: var(--media-bg); }
+.infrastructure-table tbody :is(th, td) { border-top: 1px solid var(--line); }
+.infrastructure-relations { margin: 1rem 0 0; }
+.infrastructure-relations dt { margin-top: .875rem; font-weight: 600; }
+.infrastructure-relations dd { margin: .25rem 0 0; }
+.infrastructure-plans { margin: 0; padding-left: 1.5rem; }
+.infrastructure-source { margin: 2rem 0 0; color: var(--muted); font-size: .875rem; }
+.infrastructure-source a { color: var(--accent); text-decoration: underline; }
 .empty-state { margin: 2rem 0; color: var(--muted); }
 
 .footer-inner {
@@ -732,7 +745,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .home-feature-row { padding: .25rem; }
   .home-logos { flex-basis: 12.5rem; width: 12.5rem; }
   .logo-orbit { width: min(5.75rem, 100%); }
-  .profile-details, .operation-list, .infrastructure-list { padding-inline: 1rem; }
+  .profile-details, .operation-list { padding-inline: 1rem; }
   .profile-row { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .profile-row dd { color: var(--muted); }
   .document-actions { width: 100%; }
@@ -744,15 +757,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .project-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
   .project-dialog-body { padding: 1.125rem; }
   .project-dialog-media { aspect-ratio: 16 / 10; }
-  .infrastructure-row { grid-template-columns: minmax(0, 1fr) auto; }
-  .infrastructure-row dd:not(.infrastructure-status) { grid-column: 1 / -1; grid-row: 2; }
-  .infrastructure-status { grid-column: 2; grid-row: 1; }
-}
-
-@media (max-width: 24rem) {
-  .infrastructure-row { grid-template-columns: minmax(0, 1fr); gap: .375rem; }
-  .infrastructure-row dd:not(.infrastructure-status), .infrastructure-status { grid-column: auto; grid-row: auto; }
-  .infrastructure-status { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

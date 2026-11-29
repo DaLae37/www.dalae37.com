@@ -1,0 +1,51 @@
+{
+  "commit": "7e7a6c39e8467d29bdf46fcc768c6cac4daade8e",
+  "checked_at": "2026-11-23",
+  "http_status": 200,
+  "flow": {
+    "name": "GET /infrastructure",
+    "steps": [
+      {
+        "from": "브라우저",
+        "to": "Cloudflare Edge",
+        "request": "웹 페이지 요청",
+        "response": "페이지 HTML"
+      },
+      {
+        "from": "Cloudflare Edge",
+        "to": "웹 Nginx",
+        "request": "원본 페이지 요청",
+        "response": "페이지 HTML"
+      },
+      {
+        "from": "웹 Nginx",
+        "to": "Next.js",
+        "request": "페이지 경로 전달",
+        "response": "페이지 HTML"
+      }
+    ]
+  },
+  "deployments": [
+    {
+      "component": "웹 Nginx",
+      "system": "AWS EC2 웹 서버"
+    },
+    {
+      "component": "Next.js",
+      "system": "AWS EC2 웹 서버"
+    }
+  ],
+  "home": {
+    "from": "Next.js",
+    "to": "팀 카드 Lambda",
+    "response": "카드 HTML"
+  },
+  "assets": {
+    "to": "정적 리소스 도메인",
+    "request": "RESOURCE_URL 설정 시 로고 또는 새 창 PDF 요청"
+  },
+  "plans": [
+    "Spring 애플리케이션",
+    "Azure 데이터베이스"
+  ]
+}
