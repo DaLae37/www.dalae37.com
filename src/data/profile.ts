@@ -4,16 +4,20 @@ export const profileGroups = [
     items: ["C / C++", "Python", "Java", "JavaScript / TypeScript", "SQL"],
   },
   {
+    title: "Cloud & Infrastructure",
+    items: ["Linux", "AWS (EC2, S3, Lambda, ECS)", "Azure", "Cloudflare", "Proxmox VE", "Docker / Docker Compose", "Nginx", "Apache / Tomcat", "Web / WAS"],
+  },
+  {
+    title: "DevOps & Monitoring",
+    items: ["GitHub Actions", "Jenkins", "Scouter APM"],
+  },
+  {
     title: "Graphics & Rendering",
     items: ["DirectX 11", "Direct2D", "WebGPU", "HLSL"],
   },
   {
-    title: "Backend & Infrastructure",
-    items: ["Socket Programming", "Web / WAS", "Docker", "Nginx", "AWS / Azure / Cloudflare"],
-  },
-  {
     title: "Domains",
-    items: ["Rendering Engine", "Game Development", "Game Server", "VR / AR"],
+    items: ["Enterprise Application Integration (EAI)", "System Programming", "Socket Programming", "Network Analysis", "Rendering Engine", "Game Development", "Game Server", "VR / AR"],
   },
 ] as const;
 

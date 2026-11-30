@@ -18,16 +18,24 @@ export default function InfrastructurePage() {
     <div className="section-shell page-stack infrastructure-page">
       <PageHeading
         title="인프라"
-        description="dalae37.com의 서버와 인프라 구성"
         action={
-          <a
-            className="button"
-            href="https://github.com/DaLae37/Infrastructure"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            Infrastructure 저장소
-          </a>
+          <div className="document-actions">
+            <a
+              className="button"
+              href="https://github.com/DaLae37/Infrastructure"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              Infrastructure 저장소
+            </a>
+            <a
+              className="button"
+              href="/resource/infrastructure/infrastructure.pdf"
+              download="Infrastructure.pdf"
+            >
+              Infrastructure PDF 다운로드
+            </a>
+          </div>
         }
       />
 
