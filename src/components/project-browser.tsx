@@ -4,8 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GithubIcon } from "@/components/icons";
 import type { Project } from "@/data/projects";
 
-export type ProjectBrowserItem = Pick<Project, "slug" | "title" | "description" | "classification" | "searchTerms"> & {
-  imageUrl: string;
+export type ProjectBrowserItem = Pick<Project, "slug" | "title" | "description" | "classification" | "searchTerms" | "compactPreview"> & {
+  screenshots: readonly { url: string; caption: string }[];
   repositories: readonly {
     name: string;
     url: string;
@@ -35,6 +35,7 @@ function ProjectTags({ project }: { project: ProjectBrowserItem }) {
 export function ProjectBrowser({ projects }: ProjectBrowserProps) {
   const [query, setQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState<ProjectBrowserItem | null>(null);
+  const [screenshotIndex, setScreenshotIndex] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -95,11 +96,12 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
                 aria-haspopup="dialog"
                 onClick={(event) => {
                   lastTriggerRef.current = event.currentTarget;
+                  setScreenshotIndex(0);
                   setSelectedProject(project);
                 }}
               >
-                <span className="project-media">
-                  <img src={project.imageUrl} alt="" loading="lazy" />
+                <span className="project-media" data-compact={project.compactPreview}>
+                  <img src={project.screenshots[0].url} alt="" loading="lazy" />
                 </span>
                 <span className="project-content">
                   <strong className="project-title">{project.title}</strong>
@@ -136,12 +138,6 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
       >
         {selectedProject ? (
           <div className="project-dialog-panel">
-            <div className="project-dialog-media">
-              <img
-                src={selectedProject.imageUrl}
-                alt=""
-              />
-            </div>
             <div className="project-dialog-body">
               <header className="project-dialog-header">
                 <div>
@@ -156,6 +152,29 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
               </header>
 
               <ProjectTags project={selectedProject} />
+
+              {selectedProject.screenshots.length > 1 ? (
+                <div className="project-screenshots" role="group" aria-label="스크린샷 선택">
+                  {selectedProject.screenshots.map(({ url, caption }, index) => (
+                    <button
+                      className="button"
+                      type="button"
+                      key={url}
+                      aria-pressed={screenshotIndex === index}
+                      onClick={() => setScreenshotIndex(index)}
+                    >
+                      {caption}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className="project-dialog-media" data-compact={selectedProject.compactPreview}>
+                <img
+                  src={selectedProject.screenshots[screenshotIndex].url}
+                  alt={selectedProject.screenshots[screenshotIndex].caption}
+                />
+              </div>
 
               <p className="project-dialog-description" id="project-dialog-description">
                 {selectedProject.description ?? "프로젝트 설명을 준비 중입니다."}

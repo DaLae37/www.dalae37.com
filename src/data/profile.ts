@@ -5,7 +5,7 @@ export const profileGroups = [
   },
   {
     title: "Cloud & Infrastructure",
-    items: ["Linux", "AWS (EC2, S3, Lambda, ECS)", "Azure", "Cloudflare", "Proxmox VE", "Docker / Docker Compose", "Nginx", "Apache / Tomcat", "Web / WAS"],
+    items: ["Linux", "AWS", "Azure", "Cloudflare", "Proxmox VE", "Docker", "Nginx", "Apache / Tomcat"],
   },
   {
     title: "DevOps & Monitoring",
@@ -13,11 +13,11 @@ export const profileGroups = [
   },
   {
     title: "Graphics & Rendering",
-    items: ["DirectX 11", "Direct2D", "WebGPU", "HLSL"],
+    items: ["DirectX 11", "WebGPU"],
   },
   {
     title: "Domains",
-    items: ["Enterprise Application Integration (EAI)", "System Programming", "Socket Programming", "Network Analysis", "Rendering Engine", "Game Development", "Game Server", "VR / AR"],
+    items: ["Enterprise Application Integration (EAI)", "System Programming", "Rendering Engine", "Game Development"],
   },
 ] as const;
 

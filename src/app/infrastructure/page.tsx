@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 import infrastructure from "@/data/infrastructure.json";
+import { resourceUrl } from "@/lib/resource";
 
 export const metadata: Metadata = {
   title: "인프라",
@@ -30,10 +31,11 @@ export default function InfrastructurePage() {
             </a>
             <a
               className="button"
-              href="/resource/infrastructure/infrastructure.pdf"
-              download="Infrastructure.pdf"
+              href={`${resourceUrl("/infrastructure/infrastructure.pdf")}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`}
+              target="_blank"
+              rel="noreferrer noopener"
             >
-              Infrastructure PDF 다운로드
+              인프라 PDF
             </a>
           </div>
         }

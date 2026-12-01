@@ -77,7 +77,7 @@ export async function loadProjectContent(directory = contentRoot) {
       assert(!variants.has(match[2]), `중복된 프로젝트 판본: ${path}`);
       variants.add(match[2]);
       const slide = Number(match[1]);
-      assert(slide >= 7 && Number.isSafeInteger(slide) && !slides.has(slide), `잘못되거나 중복된 슬라이드: ${path}`);
+      assert(slide >= 8 && slide <= 50 && !slides.has(slide), `잘못되거나 중복된 슬라이드: ${path}`);
       const source = await readFile(join(directory, path), "utf8");
       try {
         slides.set(slide, { project, slide, variant: match[2], ...parseContent(source) });
@@ -91,7 +91,7 @@ export async function loadProjectContent(directory = contentRoot) {
       assert(contentSlugs.has(project.slug), `상세 콘텐츠가 누락된 프로젝트: ${project.slug}`);
     }
   }
-  for (let slide = 7; slide <= 45; slide++) {
+  for (let slide = 8; slide <= 50; slide++) {
     assert(slides.has(slide), `원본 상세 슬라이드 누락: ${slide}`);
   }
   return [...slides.values()].sort((left, right) => left.slide - right.slide);

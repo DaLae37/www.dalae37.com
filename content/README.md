@@ -2,7 +2,7 @@
 
 프로젝트 이름, 대표 이미지, 저장소와 공개 정책은 [projects.ts](../src/data/projects.ts)에서 관리합니다. 상세 콘텐츠는 `projects/<slug>/<원본 슬라이드 번호>-<판본>.md`에서 관리합니다. 한 프로젝트에 클라이언트와 서버, 원작과 리메이크 등 여러 문서를 둘 수 있습니다.
 
-[Pong 게임](projects/pong/18-client.md)과 [Pong 서버](projects/pong/44-server.md)는 같은 `pong` 프로젝트의 서로 다른 구현입니다. [발전소 이야기](projects/powerstationstory/37-powerstationstory.md)는 원본 37쪽에 대응합니다. 숫자는 원본 PPTX의 슬라이드 순서입니다.
+[Pong 게임](projects/pong/19-client.md)과 [Pong 서버](projects/pong/49-server.md)는 같은 `pong` 프로젝트의 서로 다른 구현입니다. [발전소 이야기](projects/powerstationstory/38-powerstationstory.md)는 원본 38쪽에 대응합니다. 숫자는 원본 PPTX의 슬라이드 순서입니다.
 
 ## Markdown 형식
 
@@ -30,4 +30,4 @@
 npm run validate:projects
 ```
 
-검증기는 디렉터리의 slug로 프로젝트를 연결하고 원본 7–45쪽의 누락, 번호·판본 중복, 메타데이터와 본문 형식을 검사합니다. `loadProjectContent()`는 검증된 문서를 원본 번호 순으로 반환합니다. 각 문서의 `project`에서 채널별 공개 정책을 확인할 수 있습니다. `npm run build`에서도 같은 검증을 실행합니다.
+검증기는 디렉터리의 slug로 프로젝트를 연결하고 원본 8–50쪽의 누락, 번호·판본 중복, 메타데이터와 본문 형식을 검사합니다. `loadProjectContent()`는 검증된 문서를 원본 번호 순으로 반환합니다. 각 문서의 `project`에서 채널별 공개 정책을 확인할 수 있습니다. `npm run build`에서도 같은 검증을 실행합니다.

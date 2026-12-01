@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectPage() {
-  const publishedProjects = projects.flatMap(({ image, publication, repositories = [], ...project }) => {
+  const publishedProjects = projects.flatMap(({ image, imageCaption, additionalImages = [], publication, repositories = [], ...project }) => {
     if (publication.web !== true || !image) {
       return [];
     }
@@ -27,14 +27,17 @@ export default function ProjectPage() {
       return [];
     }
 
-    return [{ ...project, imageUrl: resourceUrl(image), repositories: publicRepositories }];
+    const screenshots = [{ image, caption: imageCaption ?? project.title }, ...additionalImages]
+      .map(({ image, caption }) => ({ url: resourceUrl(image), caption }));
+
+    return [{ ...project, screenshots, repositories: publicRepositories }];
   });
 
   return (
     <div className="section-shell page-stack">
       <PageHeading
         title="프로젝트"
-        action={<a className="button" href={resourceUrl("/project/portfolio.pdf")} target="_blank" rel="noreferrer noopener">포트폴리오 PDF</a>}
+        action={<a className="button" href={`${resourceUrl("/project/portfolio.pdf")}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`} target="_blank" rel="noreferrer noopener">포트폴리오 PDF</a>}
       />
 
       <ProjectBrowser projects={publishedProjects} />

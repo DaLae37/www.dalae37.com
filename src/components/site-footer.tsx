@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { FamilySite } from "@/components/family-site";
 import { IconHintLink } from "@/components/icon-hint-link";
 import { MailIcon } from "@/components/icons";
 import { resourceUrl } from "@/lib/resource";
@@ -28,6 +29,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-actions">
           <a href="https://github.com/dalae37/www.dalae37.com" target="_blank" rel="noreferrer noopener">Source Code</a>
+          {site.familySites.length > 0 && <FamilySite sites={site.familySites} />}
           <IconHintLink
             align="end"
             hint="이메일 보내기"

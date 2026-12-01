@@ -16,4 +16,7 @@ export const site = {
     { href: "https://blog.naver.com/dalae37", label: "Naver Blog" },
     { href: "https://www.youtube.com/@dalae37", label: "YouTube" },
   ],
+  familySites: [
+    { href: "https://tqqq.dalae37.com", label: "200TQQQ" },
+  ],
 } as const;
