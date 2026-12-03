@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { IconHintLink } from "@/components/icon-hint-link";
 import { PageHeading } from "@/components/page-heading";
+import { PdfActions } from "@/components/pdf-actions";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { ProfileIcon } from "@/components/profile-icon";
 import { profileGroups, profileLinks } from "@/data/profile";
-import { resourceUrl } from "@/lib/resource";
 
 export const metadata: Metadata = {
   title: "프로필",
@@ -15,12 +15,10 @@ const profileDocuments = [
   {
     title: "이력서",
     path: "/profile/resume.pdf",
-    downloadName: "resume.pdf",
   },
   {
     title: "경력기술서",
     path: "/profile/career-description.pdf",
-    downloadName: "career-description.pdf",
   },
 ] as const;
 
@@ -64,8 +62,6 @@ export default function ProfilePage() {
 
       <section className="profile-documents" aria-label="이력서 및 경력기술서">
         {profileDocuments.map((document) => {
-          const documentUrl = resourceUrl(document.path);
-          const previewUrl = `${documentUrl}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`;
           const viewerUrl = `/resource${document.path}`;
 
           return (
@@ -73,12 +69,7 @@ export default function ProfilePage() {
               <div className="document-header">
                 <h2>{document.title}</h2>
                 <div className="document-actions">
-                  <a className="button" href={previewUrl} target="_blank" rel="noreferrer noopener" aria-label={`${document.title} 새 창에서 보기`}>
-                    새 창에서 보기
-                  </a>
-                  <a className="button" href={viewerUrl} download={document.downloadName} aria-label={`${document.title} PDF 다운로드`}>
-                    PDF 다운로드
-                  </a>
+                  <PdfActions path={document.path} title={document.title} />
                 </div>
               </div>
 

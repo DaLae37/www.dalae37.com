@@ -1,19 +1,54 @@
 import type { Metadata } from "next";
+import { CloudDiagram, HomeDiagram, ServiceDiagram } from "@/components/infrastructure-diagrams";
 import { PageHeading } from "@/components/page-heading";
+import { PdfActions } from "@/components/pdf-actions";
 import infrastructure from "@/data/infrastructure.json";
-import { resourceUrl } from "@/lib/resource";
 
 export const metadata: Metadata = {
   title: "인프라",
-  description: "dalae37.com의 서비스 인프라 구성",
+  description: "홈 서버 배치, 클라우드 자원과 dalae37.com의 서비스별 요청 경로",
 };
 
-export default function InfrastructurePage() {
-  const { flow, home } = infrastructure;
+function RequestFlow() {
+  const { flow } = infrastructure;
   const messages = [
     ...flow.steps.map(({ from, to, request }) => ({ from, to, label: request })),
     ...flow.steps.toReversed().map(({ from, to, response }) => ({ from: to, to: from, label: response })),
   ];
+
+  return (
+    <figure className="infrastructure-flow">
+      <figcaption><code>{flow.name}</code> 요청과 HTML 응답</figcaption>
+      <div className="infrastructure-diagram" role="region" aria-label="서비스 요청 흐름도" tabIndex={0}>
+        <img src="/architecture/www-infrastructure.svg" alt="브라우저부터 Next.js까지의 요청과 HTML 응답 순서" />
+      </div>
+      <details>
+        <summary>요청과 응답을 텍스트로 보기</summary>
+        <ol>
+          {messages.map(({ from, to, label }) => (
+            <li key={`${from}-${to}`}>{from} → {to} ({label})</li>
+          ))}
+        </ol>
+      </details>
+    </figure>
+  );
+}
+
+function DetailRows({ rows }: { rows: string[][] }) {
+  return (
+    <dl className="infrastructure-relations">
+      {rows.map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+export default function InfrastructurePage() {
+  const { home, cloud, services, commit } = infrastructure;
 
   return (
     <div className="section-shell page-stack infrastructure-page">
@@ -29,77 +64,62 @@ export default function InfrastructurePage() {
             >
               Infrastructure 저장소
             </a>
-            <a
-              className="button"
-              href={`${resourceUrl("/infrastructure/infrastructure.pdf")}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              인프라 PDF
-            </a>
+            <PdfActions path="/infrastructure/infrastructure.pdf" title="인프라구조" openLabel="인프라구조 PDF" />
           </div>
         }
       />
 
-      <section className="infrastructure-section" aria-labelledby="flow-title">
-        <div className="infrastructure-section-heading">
-          <h2 id="flow-title">서비스 요청 흐름</h2>
-          <p>
-            <time dateTime={infrastructure.checked_at}>{infrastructure.checked_at}</time>에 공개 경로에서
-            HTTP {infrastructure.http_status} 응답과 인프라 페이지 본문을 확인했습니다.
-          </p>
-        </div>
-
-        <figure className="infrastructure-flow">
-          <figcaption><code>{flow.name}</code> 요청이 원본 서버로 전달되는 경로</figcaption>
-          <div className="infrastructure-diagram" role="region" aria-label="서비스 요청 흐름도" tabIndex={0}>
-            <img src="/architecture/www-infrastructure.svg" alt="브라우저부터 Next.js까지의 요청과 HTML 응답 순서" />
+      <div className="infrastructure-overview">
+        <section className="infrastructure-section" aria-labelledby="home-title">
+          <h2 id="home-title">홈 서버</h2>
+          <div className="infrastructure-panel">
+            <HomeDiagram />
+            <details>
+              <summary>홈 서버 배치 설계</summary>
+              <DetailRows rows={home.vms} />
+            </details>
           </div>
-          <details>
-            <summary>요청과 응답을 텍스트로 보기</summary>
-            <ol>
-              {messages.map(({ from, to, label }) => (
-                <li key={`${from}-${to}`}>{from} → {to} ({label})</li>
+        </section>
+        <section className="infrastructure-section" aria-labelledby="cloud-title">
+          <h2 id="cloud-title">클라우드 자원</h2>
+          <div className="infrastructure-panel">
+            <CloudDiagram />
+            <details>
+              <summary>공급자별 자원과 서비스 배치</summary>
+              {cloud.map(({ provider, rows }) => (
+                <div key={provider}><h3>{provider}</h3><DetailRows rows={rows} /></div>
               ))}
-            </ol>
-          </details>
-        </figure>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <section className="infrastructure-section" aria-labelledby="services-title">
+        <h2 id="services-title">서비스 아키텍처</h2>
+        <nav className="infrastructure-index" aria-label="서비스별 도면">
+          {services.map(({ key, domain, overview }) => (
+            <a key={key} href={`#service-${key}`}><strong>{domain}</strong><span>{overview}</span></a>
+          ))}
+        </nav>
+        {services.map(({ key, domain, description, diagrams, rows }) => (
+          <article key={key} className="infrastructure-panel infrastructure-service" aria-labelledby={`service-${key}`}>
+            <header>
+              <h3 id={`service-${key}`}>{domain}</h3>
+              <p>{description}</p>
+            </header>
+            {diagrams.map((diagram) => <ServiceDiagram key={diagram.title} diagram={diagram} />)}
+            <details>
+              <summary>요청 경로와 배포 상세</summary>
+              <DetailRows rows={rows} />
+              {key === "www" && <RequestFlow />}
+            </details>
+          </article>
+        ))}
       </section>
 
-      <section className="infrastructure-section" aria-labelledby="deployment-title">
-        <div className="infrastructure-section-heading">
-          <h2 id="deployment-title">시스템 및 배포 구성</h2>
-          <p>Docker Compose에서 두 컨테이너를 같은 웹 EC2에 배치하도록 설정했습니다.</p>
-        </div>
-        <table className="infrastructure-table" aria-labelledby="deployment-title">
-          <thead><tr><th scope="col">컨테이너</th><th scope="col">배포 대상</th></tr></thead>
-          <tbody>
-            {infrastructure.deployments.map(({ component, system }) => (
-              <tr key={component}><th scope="row">{component}</th><td>{system}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <dl className="infrastructure-relations">
-          <dt>홈 팀 카드</dt>
-          <dd>홈에서는 {home.from} 서버가 {home.to}를 호출해 {home.response}을 받아 표시합니다.</dd>
-          <dt>{infrastructure.assets.to}</dt>
-          <dd>{infrastructure.assets.request}</dd>
-        </dl>
-      </section>
-
-      <section className="infrastructure-section" aria-labelledby="plan-title">
-        <div className="infrastructure-section-heading">
-          <h2 id="plan-title">구축 예정</h2>
-          <p>www.dalae37.com에서 사용할 계획입니다.</p>
-        </div>
-        <ul className="infrastructure-plans">
-          {infrastructure.plans.map((name) => <li key={name}>{name}</li>)}
-        </ul>
-      </section>
       <p className="infrastructure-source">
-        모델 기준 커밋{" "}
-        <a href={`https://github.com/DaLae37/Infrastructure/tree/${infrastructure.commit}/docs/architecture`}>
-          {infrastructure.commit.slice(0, 7)}
+        <a href={`https://github.com/DaLae37/Infrastructure/tree/${commit}/docs/architecture`}>
+          공개 인프라 모델
         </a>
       </p>
     </div>

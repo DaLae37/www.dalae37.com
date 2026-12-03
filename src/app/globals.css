@@ -663,34 +663,80 @@ a:focus-visible, button:focus-visible, input:focus-visible, .family-site summary
 .game-item:hover { border-color: var(--accent); }
 .game-item:hover h2 { text-decoration: underline; text-underline-offset: .2rem; }
 
-.infrastructure-section + .infrastructure-section { margin-top: 2.5rem; }
-.infrastructure-section-heading { margin-bottom: 1rem; }
-.infrastructure-section-heading p { margin: .5rem 0 0; color: var(--muted); word-break: keep-all; overflow-wrap: anywhere; }
-.infrastructure-flow, .infrastructure-table {
-  width: 100%;
-  margin: 0;
+.infrastructure-page { word-break: keep-all; overflow-wrap: anywhere; }
+.infrastructure-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+.infrastructure-page > .infrastructure-section { margin-top: 2.5rem; }
+.infrastructure-section h2 { margin-bottom: .875rem; }
+.infrastructure-panel {
+  min-width: 0;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: .625rem;
   background: var(--surface);
 }
-.infrastructure-flow { overflow: hidden; }
-.infrastructure-flow figcaption, .infrastructure-flow details { padding: .875rem 1rem; }
-.infrastructure-flow figcaption { border-bottom: 1px solid var(--line); }
-.infrastructure-flow details { border-top: 1px solid var(--line); }
-.infrastructure-flow summary { cursor: pointer; }
-.infrastructure-flow ol { padding-left: 1.5rem; margin: .75rem 0 0; }
+.infrastructure-panel details { margin-top: 1rem; border-top: 1px solid var(--line); }
+.infrastructure-panel summary { padding-block: .75rem .125rem; font-weight: 600; cursor: pointer; }
+.infrastructure-panel summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.infrastructure-panel details h3 { margin: 1rem 0 .25rem; font-size: 1rem; }
+.infrastructure-relations { margin: .5rem 0 0; }
+.infrastructure-relations > div {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 23%) minmax(0, 1fr);
+  gap: .25rem 1rem;
+  padding-block: .5rem;
+}
+.infrastructure-relations > div + div { border-top: 1px solid var(--line); }
+.infrastructure-relations dt { font-weight: 600; }
+.infrastructure-relations dd { margin: 0; color: var(--muted); }
+.infrastructure-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .375rem 1.25rem; margin-bottom: 1rem; }
+.infrastructure-index a { display: grid; padding-block: .25rem; }
+.infrastructure-index span { color: var(--muted); font-size: .875rem; }
+.infrastructure-index strong { text-decoration: underline; text-underline-offset: .2em; }
+.infrastructure-index a { color: var(--accent); }
+.infrastructure-source a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.infrastructure-service + .infrastructure-service { margin-top: 1rem; }
+.infrastructure-service h3 { margin: 0; scroll-margin-top: 10rem; font-size: 1.125rem; }
+.infrastructure-service header p { margin: .125rem 0 0; color: var(--muted); }
+.infra-map, .infra-flow-wide, .infra-flow-mobile { display: block; width: 100%; height: auto; }
+.infra-map { max-width: 28rem; margin-inline: auto; }
+.infra-map text, .infra-flow svg text { fill: #192d45; font-family: inherit; font-weight: 600; }
+.infra-group-title, .infra-node text { font-size: 16px; }
+.infra-node .infra-note { fill: #40546a; font-size: 14px; font-weight: 400; }
+.infra-boundary { fill: #fcfcff; stroke: #b0c2e8; }
+.infra-host { fill: #f5f4ff; stroke: #b2abe6; }
+.infra-node rect { fill: #eaf2ff; stroke: #426de6; }
+.infra-node-neutral rect { fill: #f1f4f8; stroke: #718299; }
+.infra-node-violet rect { fill: #efefff; stroke: #8171d6; }
+.infra-node-teal rect { fill: #e8f6f7; stroke: #258290; }
+.infra-wire { fill: none; stroke: #228299; stroke-width: 1.5; stroke-linejoin: round; }
+.infra-cloud-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+.infra-cloud-map > div { border: 1px solid #b4d6df; border-radius: .375rem; padding: .625rem .75rem; background: #f4fafb; color: #192d45; }
+.infra-cloud-map h3 { margin: 0 0 .25rem; color: #126877; font-size: 1rem; }
+.infra-cloud-map ul { padding: 0; margin: 0; list-style: none; }
+.infra-cloud-map li { margin: 0; font-size: .875rem; line-height: 1.5; }
+.infra-flow { margin: 1.25rem 0 0; }
+.infra-flow figcaption { margin-bottom: .375rem; font-size: .9375rem; font-weight: 600; }
+.infra-flow-wide { max-height: 10rem; background: #fff; border-radius: .25rem; }
+.infra-flow-mobile { display: none; }
+.infrastructure-flow { margin: 1rem 0 0; border: 1px solid var(--line); border-radius: .375rem; overflow: hidden; }
+.infrastructure-flow figcaption, .infrastructure-flow details { padding: .5rem .875rem; }
+.infrastructure-flow details { margin-top: 0; }
+.infrastructure-flow ol { padding-left: 1.5rem; }
 .infrastructure-diagram { overflow-x: auto; background: #fff; }
 .infrastructure-diagram img { display: block; width: 100%; min-width: 42rem; max-width: 44.3125rem; margin-inline: auto; }
-.infrastructure-table { border-spacing: 0; text-align: left; overflow: hidden; }
-.infrastructure-table th, .infrastructure-table td { padding: .75rem 1rem; }
-.infrastructure-table thead { background: var(--media-bg); }
-.infrastructure-table tbody :is(th, td) { border-top: 1px solid var(--line); }
-.infrastructure-relations { margin: 1rem 0 0; }
-.infrastructure-relations dt { margin-top: .875rem; font-weight: 600; }
-.infrastructure-relations dd { margin: .25rem 0 0; }
-.infrastructure-plans { margin: 0; padding-left: 1.5rem; }
-.infrastructure-source { margin: 2rem 0 0; color: var(--muted); font-size: .875rem; }
-.infrastructure-source a { color: var(--accent); text-decoration: underline; }
+.infrastructure-source { margin: 2rem 0 0; font-size: .875rem; }
+@media (max-width: 48rem) {
+  .infrastructure-overview { grid-template-columns: minmax(0, 1fr); }
+  .infrastructure-panel { padding: .875rem; }
+  .infra-flow-wide { display: none; }
+  .infra-flow-mobile { display: block; max-width: 21rem; margin-inline: auto; }
+  .infrastructure-relations > div { grid-template-columns: minmax(0, 1fr); }
+}
 .empty-state { margin: 2rem 0; color: var(--muted); }
 
 .footer-inner {
