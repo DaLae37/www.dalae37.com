@@ -3,7 +3,7 @@
 ARG RESOURCE_URL=https://resource.dalae37.com
 ARG WEB_GAME_URL=
 
-FROM node:26.13.0-alpine3.24@sha256:c6ad9e9c1d80f6eb607c26b4b0a132ff7a2344fad1c78ea3baa2a7d4c8de6d94 AS base
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 
