@@ -100,9 +100,15 @@ const home = {
   network: [homeName("home.network.router", "라우터"), resource(server).name, `개발용 ${resource("home.compute.workstation").name}`],
   host: [resource(server).name, homeName(hypervisor, "Proxmox")],
   workloads: [homeName("home.containers.docker", "Docker"), homeName("home.containers.immich", "Immich")],
-  vms: [
+  rows: [
+    ["라우터", "인터넷과 홈 LAN 연결"],
+    [resource(server).name, "Proxmox 가상화 호스트"],
+    [resource("home.compute.workstation").name, "개발용 워크스테이션"],
+    [homeName(hypervisor, "Proxmox"), "Ubuntu VM과 TrueNAS VM 호스팅"],
     [homeName("home.virtualization.ubuntu", "Ubuntu VM"), `${homeName("home.containers.docker", "Docker")}에서 사진 서비스 ${homeName("home.containers.immich", "Immich")} 실행`],
     [homeName("home.virtualization.truenas", "TrueNAS VM"), "NAS 스토리지 제공"],
+    [homeName("home.containers.docker", "Docker"), "Ubuntu VM에서 Immich 컨테이너 실행"],
+    [homeName("home.containers.immich", "Immich"), "사진 서비스"],
   ],
 };
 
@@ -144,17 +150,22 @@ const cloud = [
     [dashboard.steps[0].to, `${tradingModel.service.domain} 대시보드 연결`],
   ] },
   { provider: "AWS", rows: [
+    ["Amazon VPC", "AWS 서비스의 가상 네트워크"],
     [webHost.system, `${webProxy.component}와 ${webHost.component}를 같은 EC2에 배치`],
     [team.to, "웹사이트 홈에 표시할 팀 카드 HTML 생성"],
     [origin.from, `${assetModel.service.domain}의 이미지·PDF 캐시`],
     [origin.to, "CloudFront 캐시에 없는 파일의 원본 저장소"],
-    [worker.system, "TQQQ 대시보드와 자동매매 워커를 별도 태스크에 배치"],
-    [database.system, "TQQQ 주문 이벤트와 체결 상태 저장"],
+    [worker.system, "TQQQ 대시보드와 엔진을 별도 태스크에 배치하는 설계"],
+    [database.system, "TQQQ 주문 이벤트와 체결 상태 저장 설계"],
   ] },
   { provider: "Google Cloud", rows: [
+    ["Google Cloud VPC", "Sport API 서버의 가상 네트워크"],
     [apiHost.system, `${apiModel.service.domain}의 ${apiProxy.component}와 ${apiHost.component} 배치`],
   ] },
-  { provider: "Azure", rows: [[node("system.azure-sql").name, "공개 인벤토리에 등록된 관계형 데이터베이스"]] },
+  { provider: "Azure", rows: [
+    [node("system.azure-sql").name, "웹사이트 연동 예정"],
+    ["네트워크 주소 공간", "서울 리전 네트워크 설계"],
+  ] },
 ];
 
 function service(key, description, overview, diagrams, rows) {
@@ -164,52 +175,58 @@ function service(key, description, overview, diagrams, rows) {
 
 const services = [
   service("www", "프로필·프로젝트·인프라·웹 게임 제공", `웹 페이지 · ${webProxy.component} → ${webHost.component}`, [
-    { title: "일반 페이지", steps: [
-      [www.steps[0].from, "HTTPS 요청"], [www.steps[0].to, "웹 요청 전달"], [webProxy.component, "웹 진입점"], [webHost.component, "페이지 HTML"],
+    { title: `일반 페이지 · ${www.name}`, steps: [
+      [www.steps[0].from, "페이지 요청"], [www.steps[0].to, "엣지 프록시"],
+      [webProxy.component, "웹사이트 진입점"], [webHost.component, "페이지 HTML 생성"],
     ], image: "/architecture/www-page.svg" },
     { title: "홈 팀 카드", steps: [
-      [team.from, "팀별 서명 요청"], [team.to, "경기 정보로 카드 HTML 생성"], [apiHost.component, "팀별 순위와 다음 경기"],
+      [`${team.from} 서버`, "팀별 서명 요청"], [team.to, "JSON을 카드 HTML로 변환"], [apiHost.component, "팀별 순위·경기 JSON 반환"],
     ], image: "/architecture/www-team-card.svg" },
     { title: "내장 PDF 뷰어·다운로드", steps: [
-      [local[0].from, "같은 도메인의 /resource/..."], [webHost.component, "Nginx에서 경로 전달"], [rewrite.at(-1).to, "RESOURCE_URL 설정 시"],
-    ] },
+      [local[0].from, "내장 뷰어·다운로드"], ["Cloudflare · Nginx", "웹사이트 진입점"],
+      [webHost.component, "원본 경로로 변환"], ["PDF 원본", "RESOURCE_URL 설정 시"],
+    ], image: "/architecture/www-pdf.svg" },
   ], [
     ["일반 페이지", `${webProxy.component}가 ${webHost.component}에 경로 전달, 페이지 HTML 반환`],
-    ["홈 팀 카드", `${team.from}에서 팀별 Lambda 호출, ${apiHost.component}의 경기 정보로 만든 ${team.response} 표시`],
+    ["홈 팀 카드", `${team.from}에서 팀별 Lambda 호출, ${apiHost.component}의 경기 정보로 만든 ${team.response} 표시. 요청 실패 시 해당 팀의 대체 화면 표시`],
     ["홈 로고·새 창 PDF", `RESOURCE_URL 설정 시 브라우저에서 ${direct.to}에 직접 요청, 미설정 시 같은 도메인의 /resource/... 요청`],
     ["내장 PDF 뷰어·다운로드", `항상 ${local[0].request}`],
     ["Next.js rewrite", "빌드 시 RESOURCE_URL이 있으면 /resource 접두사를 제거한 경로로 원본에 요청. 값이 없으면 같은 도메인에서 처리"],
   ]),
   service("api", "팀별 순위와 다음 경기를 JSON으로 반환", `경기 정보 · ${apiProxy.component} → ${apiHost.component}`, [
-    { title: "팀별 경기 조회", steps: [
-      [api.steps[0].to, "웹·팀 카드 요청"], [apiProxy.component, "/sport 경로 전달"], [apiHost.component, "팀별 캐시 · 기본 10분"],
-      [`${kbo.to} / ${kleague.to}`, "캐시에 없을 때 조회"],
-    ] },
+    { title: "팀별 조회 · /sport 요청", steps: [
+      ["API 호출자", "브라우저 또는 팀 카드 함수"], [api.steps[0].to, "엣지 프록시"],
+      [apiProxy.component, "API 진입점"], [apiHost.component, "팀별 경기 정보 반환"],
+    ], image: "/architecture/api.svg" },
   ], [
-    ["/sport", `${apiProxy.component}에서 ${apiHost.component}로 전달, 팀별 순위와 다음 경기를 JSON으로 반환`],
+    ["/sport", `${apiProxy.component}에서 ${apiHost.component}로 전달, 팀 정보, 순위, 다음 경기, 갱신 시각을 JSON으로 반환`],
     ["팀별 캐시", "팀별 결과를 메모리에 기본 10분간 보관, 캐시 적중 시 저장된 JSON 반환"],
     ["캐시에 없는 팀", `삼성 라이온즈는 ${kbo.to}, FC서울은 ${kleague.to}에서 순위와 일정 조회`],
   ]),
   service("resource", "이미지와 PDF 배포", `정적 파일 · ${origin.from} → 캐시 미스 시 S3`, [
     { title: "정적 파일 요청", steps: [
-      [cache.steps[0].to, "이미지·PDF 요청"], [origin.from, "캐시 적중 시 파일 반환"], [origin.to, "캐시에 없는 파일만 조회"],
-    ] },
+      ["파일 요청자", "브라우저 또는 Next.js"], [cache.steps[0].to, "리소스 도메인"],
+      [origin.from, "캐시 응답"], [origin.to, "이미지·PDF 원본 저장"],
+    ], image: "/architecture/resource.svg" },
   ], [
     ["캐시 적중", `${origin.from}에서 캐시된 이미지·PDF 반환`],
     ["캐시 미스", `캐시에 없는 파일만 ${origin.to} 원본에서 조회`],
   ]),
-  service("tqqq", "보유 현황·거래 내역 조회와 자동매매", "거래 조회 · 대시보드 → 엔진 읽기 API", [
+  service("tqqq", "거래 현황과 차트 조회, 자동매매와 주문 처리", "거래 조회 · 대시보드 → 엔진 읽기 API", [
     { title: "대시보드 조회", steps: [
-      [dashboard.steps[0].to, "대시보드 요청"], [connector.component, "터널 연결"],
-      [dashboardHost.component, "서버에서 조회"], [`${dashboard.steps.at(-1).to} 읽기 API`, "보유 현황·거래 내역"],
-    ] },
+      [dashboard.steps[0].from, "대시보드 요청"], [dashboard.steps[0].to, connector.component],
+      [dashboardHost.component, "서버 측 GET 요청"], ["엔진 읽기 API", "보유 현황·거래 이력 반환"],
+    ], image: "/architecture/tqqq-dashboard.svg" },
     { title: "자동매매 워커", fork: true, steps: [
-      [worker.component, "별도 Fargate 태스크"], [order.to, "조건 충족 시 주문"], [database.system, "주문 이벤트·체결 상태 기록"],
-    ] },
+      ["Python 워커", "시세·거래일을 기준으로 전략 평가"], ["PostgreSQL", "주문 의도와 체결 상태 기록"],
+      [order.to, "조건 충족 시 주문 전송 및 체결 대사"],
+    ], image: "/architecture/tqqq-engine.svg" },
   ], [
-    ["대시보드 조회", `${connector.component}와 대시보드를 같은 ${dashboardHost.system} 태스크에 배치. 대시보드에서 엔진 ${dashboard.steps.at(-1).request}`],
-    ["자동매매 워커", `별도 Fargate 태스크에서 주기 실행, 주문 조건 충족 시 ${order.to} 호출`],
+    ["대시보드 조회", `엔진 ${dashboard.steps.at(-1).request}. 브라우저에서 TradingView 차트를 별도로 로드`],
+    ["배포 설계", `${dashboardHost.system}에서 ${connector.component}와 대시보드를 같은 태스크에 배치하고 엔진은 별도 태스크로 분리`],
+    ["자동매매 워커", `주기적으로 전략을 평가하고 주문 조건 충족 시 ${order.to} 호출`],
     ["거래 기록", `${database.system}에 ${record.request}`],
+    ["이전 계획", "데이터베이스는 RDS에서 홈 서버 PostgreSQL로, 엔진은 ECS에서 EC2의 Docker로 이전 예정"],
   ]),
 ];
 

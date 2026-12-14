@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CloudDiagram, HomeDiagram, ServiceDiagram } from "@/components/infrastructure-diagrams";
+import { CloudDiagram, DetailDiagram, HomeDiagram, ServiceDiagram } from "@/components/infrastructure-diagrams";
 import { PageHeading } from "@/components/page-heading";
 import { PdfActions } from "@/components/pdf-actions";
 import infrastructure from "@/data/infrastructure.json";
@@ -74,9 +74,13 @@ export default function InfrastructurePage() {
           <h2 id="home-title">홈 서버</h2>
           <div className="infrastructure-panel">
             <HomeDiagram />
+            <DetailDiagram name="home-network" title="홈 서버 네트워크 구성도"
+              alt="외부 클라이언트에서 인터넷과 라우터를 거쳐 홈 LAN의 통합 서버와 개발용 Mac mini에 연결" />
+            <DetailDiagram name="home-deployment" title="홈 서버 배포 구성"
+              alt="통합 서버의 Proxmox에서 Ubuntu VM과 TrueNAS VM 실행. Ubuntu VM의 Docker에서 Immich 실행" />
             <details>
-              <summary>홈 서버 배치 설계</summary>
-              <DetailRows rows={home.vms} />
+              <summary>홈 서버 자원과 역할</summary>
+              <DetailRows rows={home.rows} />
             </details>
           </div>
         </section>
@@ -84,6 +88,10 @@ export default function InfrastructurePage() {
           <h2 id="cloud-title">클라우드 자원</h2>
           <div className="infrastructure-panel">
             <CloudDiagram />
+            <DetailDiagram name="cloud-network" title="클라우드 네트워크 구성도"
+              alt="Cloudflare 프록시에서 웹사이트는 EC2, API는 Compute Engine, 리소스는 CloudFront로 전달. TQQQ는 Tunnel로 연결" />
+            <DetailDiagram name="cloud-deployment" title="클라우드 배포 구성"
+              alt="웹사이트와 Sport API는 Docker Compose, 팀 카드는 Lambda, 정적 리소스는 CloudFront와 S3 사용. TQQQ는 ECS Fargate 태스크 분리 설계" />
             <details>
               <summary>공급자별 자원과 서비스 배치</summary>
               {cloud.map(({ provider, rows }) => (

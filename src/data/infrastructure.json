@@ -14,7 +14,23 @@
       "Docker",
       "Immich"
     ],
-    "vms": [
+    "rows": [
+      [
+        "라우터",
+        "인터넷과 홈 LAN 연결"
+      ],
+      [
+        "통합 서버",
+        "Proxmox 가상화 호스트"
+      ],
+      [
+        "Mac mini",
+        "개발용 워크스테이션"
+      ],
+      [
+        "Proxmox",
+        "Ubuntu VM과 TrueNAS VM 호스팅"
+      ],
       [
         "Ubuntu VM",
         "Docker에서 사진 서비스 Immich 실행"
@@ -22,6 +38,14 @@
       [
         "TrueNAS VM",
         "NAS 스토리지 제공"
+      ],
+      [
+        "Docker",
+        "Ubuntu VM에서 Immich 컨테이너 실행"
+      ],
+      [
+        "Immich",
+        "사진 서비스"
       ]
     ]
   },
@@ -43,6 +67,10 @@
       "provider": "AWS",
       "rows": [
         [
+          "Amazon VPC",
+          "AWS 서비스의 가상 네트워크"
+        ],
+        [
           "AWS EC2 웹 서버",
           "웹 Nginx와 Next.js를 같은 EC2에 배치"
         ],
@@ -60,17 +88,21 @@
         ],
         [
           "ECS Fargate",
-          "TQQQ 대시보드와 자동매매 워커를 별도 태스크에 배치"
+          "TQQQ 대시보드와 엔진을 별도 태스크에 배치하는 설계"
         ],
         [
           "RDS PostgreSQL",
-          "TQQQ 주문 이벤트와 체결 상태 저장"
+          "TQQQ 주문 이벤트와 체결 상태 저장 설계"
         ]
       ]
     },
     {
       "provider": "Google Cloud",
       "rows": [
+        [
+          "Google Cloud VPC",
+          "Sport API 서버의 가상 네트워크"
+        ],
         [
           "GCP Compute Engine API 서버",
           "api.dalae37.com의 API Nginx와 Sport API 배치"
@@ -82,7 +114,11 @@
       "rows": [
         [
           "Azure SQL Database",
-          "공개 인벤토리에 등록된 관계형 데이터베이스"
+          "웹사이트 연동 예정"
+        ],
+        [
+          "네트워크 주소 공간",
+          "서울 리전 네트워크 설계"
         ]
       ]
     }
@@ -95,23 +131,23 @@
       "overview": "웹 페이지 · 웹 Nginx → Next.js",
       "diagrams": [
         {
-          "title": "일반 페이지",
+          "title": "일반 페이지 · GET /infrastructure",
           "steps": [
             [
               "브라우저",
-              "HTTPS 요청"
+              "페이지 요청"
             ],
             [
               "Cloudflare Edge",
-              "웹 요청 전달"
+              "엣지 프록시"
             ],
             [
               "웹 Nginx",
-              "웹 진입점"
+              "웹사이트 진입점"
             ],
             [
               "Next.js",
-              "페이지 HTML"
+              "페이지 HTML 생성"
             ]
           ],
           "image": "/architecture/www-page.svg"
@@ -120,16 +156,16 @@
           "title": "홈 팀 카드",
           "steps": [
             [
-              "Next.js",
+              "Next.js 서버",
               "팀별 서명 요청"
             ],
             [
               "팀 카드 Lambda",
-              "경기 정보로 카드 HTML 생성"
+              "JSON을 카드 HTML로 변환"
             ],
             [
               "Sport API",
-              "팀별 순위와 다음 경기"
+              "팀별 순위·경기 JSON 반환"
             ]
           ],
           "image": "/architecture/www-team-card.svg"
@@ -139,17 +175,22 @@
           "steps": [
             [
               "브라우저",
-              "같은 도메인의 /resource/..."
+              "내장 뷰어·다운로드"
+            ],
+            [
+              "Cloudflare · Nginx",
+              "웹사이트 진입점"
             ],
             [
               "Next.js",
-              "Nginx에서 경로 전달"
+              "원본 경로로 변환"
             ],
             [
-              "정적 리소스 도메인",
+              "PDF 원본",
               "RESOURCE_URL 설정 시"
             ]
-          ]
+          ],
+          "image": "/architecture/www-pdf.svg"
         }
       ],
       "rows": [
@@ -159,7 +200,7 @@
         ],
         [
           "홈 팀 카드",
-          "Next.js에서 팀별 Lambda 호출, Sport API의 경기 정보로 만든 카드 HTML 표시"
+          "Next.js에서 팀별 Lambda 호출, Sport API의 경기 정보로 만든 카드 HTML 표시. 요청 실패 시 해당 팀의 대체 화면 표시"
         ],
         [
           "홈 로고·새 창 PDF",
@@ -182,31 +223,32 @@
       "overview": "경기 정보 · API Nginx → Sport API",
       "diagrams": [
         {
-          "title": "팀별 경기 조회",
+          "title": "팀별 조회 · /sport 요청",
           "steps": [
             [
+              "API 호출자",
+              "브라우저 또는 팀 카드 함수"
+            ],
+            [
               "Cloudflare Edge",
-              "웹·팀 카드 요청"
+              "엣지 프록시"
             ],
             [
               "API Nginx",
-              "/sport 경로 전달"
+              "API 진입점"
             ],
             [
               "Sport API",
-              "팀별 캐시 · 기본 10분"
-            ],
-            [
-              "KBO / K League",
-              "캐시에 없을 때 조회"
+              "팀별 경기 정보 반환"
             ]
-          ]
+          ],
+          "image": "/architecture/api.svg"
         }
       ],
       "rows": [
         [
           "/sport",
-          "API Nginx에서 Sport API로 전달, 팀별 순위와 다음 경기를 JSON으로 반환"
+          "API Nginx에서 Sport API로 전달, 팀 정보, 순위, 다음 경기, 갱신 시각을 JSON으로 반환"
         ],
         [
           "팀별 캐시",
@@ -228,18 +270,23 @@
           "title": "정적 파일 요청",
           "steps": [
             [
+              "파일 요청자",
+              "브라우저 또는 Next.js"
+            ],
+            [
               "Cloudflare Edge",
-              "이미지·PDF 요청"
+              "리소스 도메인"
             ],
             [
               "CloudFront",
-              "캐시 적중 시 파일 반환"
+              "캐시 응답"
             ],
             [
               "Amazon S3",
-              "캐시에 없는 파일만 조회"
+              "이미지·PDF 원본 저장"
             ]
-          ]
+          ],
+          "image": "/architecture/resource.svg"
         }
       ],
       "rows": [
@@ -256,61 +303,71 @@
     {
       "key": "tqqq",
       "domain": "tqqq.dalae37.com",
-      "description": "보유 현황·거래 내역 조회와 자동매매",
+      "description": "거래 현황과 차트 조회, 자동매매와 주문 처리",
       "overview": "거래 조회 · 대시보드 → 엔진 읽기 API",
       "diagrams": [
         {
           "title": "대시보드 조회",
           "steps": [
             [
-              "Cloudflare Tunnel",
+              "브라우저",
               "대시보드 요청"
             ],
             [
-              "cloudflared",
-              "터널 연결"
+              "Cloudflare Tunnel",
+              "cloudflared"
             ],
             [
               "Dashboard / BFF",
-              "서버에서 조회"
+              "서버 측 GET 요청"
             ],
             [
-              "TQQQ 엔진 읽기 API",
-              "보유 현황·거래 내역"
+              "엔진 읽기 API",
+              "보유 현황·거래 이력 반환"
             ]
-          ]
+          ],
+          "image": "/architecture/tqqq-dashboard.svg"
         },
         {
           "title": "자동매매 워커",
           "fork": true,
           "steps": [
             [
-              "TQQQ 엔진",
-              "별도 Fargate 태스크"
+              "Python 워커",
+              "시세·거래일을 기준으로 전략 평가"
+            ],
+            [
+              "PostgreSQL",
+              "주문 의도와 체결 상태 기록"
             ],
             [
               "메리츠증권 Open API",
-              "조건 충족 시 주문"
-            ],
-            [
-              "RDS PostgreSQL",
-              "주문 이벤트·체결 상태 기록"
+              "조건 충족 시 주문 전송 및 체결 대사"
             ]
-          ]
+          ],
+          "image": "/architecture/tqqq-engine.svg"
         }
       ],
       "rows": [
         [
           "대시보드 조회",
-          "cloudflared와 대시보드를 같은 ECS Fargate 태스크에 배치. 대시보드에서 엔진 읽기 API로 보유 현황과 거래 이력 조회"
+          "엔진 읽기 API로 보유 현황과 거래 이력 조회. 브라우저에서 TradingView 차트를 별도로 로드"
+        ],
+        [
+          "배포 설계",
+          "ECS Fargate에서 cloudflared와 대시보드를 같은 태스크에 배치하고 엔진은 별도 태스크로 분리"
         ],
         [
           "자동매매 워커",
-          "별도 Fargate 태스크에서 주기 실행, 주문 조건 충족 시 메리츠증권 Open API 호출"
+          "주기적으로 전략을 평가하고 주문 조건 충족 시 메리츠증권 Open API 호출"
         ],
         [
           "거래 기록",
           "RDS PostgreSQL에 주문 이벤트와 체결 상태 기록"
+        ],
+        [
+          "이전 계획",
+          "데이터베이스는 RDS에서 홈 서버 PostgreSQL로, 엔진은 ECS에서 EC2의 Docker로 이전 예정"
         ]
       ]
     }
