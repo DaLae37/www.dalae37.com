@@ -23,9 +23,9 @@ export function CloudDiagram() {
   return (
     <div className="infra-cloud">
       <img src="/architecture/cloud-aws.svg" width="526" height="418"
-        alt="AWS EC2에서 Lambda로 팀 카드 요청, ECS Fargate와 RDS PostgreSQL을 이용한 TQQQ 배포 설계, CloudFront 캐시 미스 시 S3 조회" />
+        alt="ECS Fargate의 웹사이트에서 Lambda로 팀 카드 요청. 별도 클러스터에 TQQQ 대시보드와 엔진 배포, RDS PostgreSQL에 거래 기록 저장 설계. CloudFront 캐시에 없는 파일만 S3에서 조회" />
       <img src="/architecture/cloud-providers.svg" width="350" height="418"
-        alt="Google Cloud의 Sport API, Cloudflare 도메인 연결과 TQQQ 터널, Azure SQL Database 연동 예정" />
+        alt="Google Cloud의 Compute Engine에 Sport API 배치. Cloudflare 프록시로 API와 정적 리소스 연결, Tunnel로 웹사이트와 TQQQ 연결. Azure SQL Database와 웹사이트 연동 예정" />
     </div>
   );
 }

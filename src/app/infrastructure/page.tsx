@@ -20,7 +20,7 @@ function RequestFlow() {
     <figure className="infrastructure-flow">
       <figcaption><code>{flow.name}</code> 요청과 HTML 응답</figcaption>
       <div className="infrastructure-diagram" role="region" aria-label="서비스 요청 흐름도" tabIndex={0}>
-        <img src="/architecture/www-infrastructure.svg" alt="브라우저부터 Next.js까지의 요청과 HTML 응답 순서" />
+        <img src="/architecture/www-infrastructure.svg" alt="브라우저에서 Cloudflare Tunnel과 cloudflared를 거쳐 Next.js로 요청 전달. HTML은 역순으로 반환" />
       </div>
       <details>
         <summary>요청과 응답을 텍스트로 보기</summary>
@@ -89,9 +89,9 @@ export default function InfrastructurePage() {
           <div className="infrastructure-panel">
             <CloudDiagram />
             <DetailDiagram name="cloud-network" title="클라우드 네트워크 구성도"
-              alt="Cloudflare 프록시에서 웹사이트는 EC2, API는 Compute Engine, 리소스는 CloudFront로 전달. TQQQ는 Tunnel로 연결" />
+              alt="웹사이트와 TQQQ는 Cloudflare Tunnel을 통해 각각의 cloudflared로 연결. 공통 프록시에서 API 요청은 Compute Engine으로, 정적 파일 요청은 CloudFront로 전달" />
             <DetailDiagram name="cloud-deployment" title="클라우드 배포 구성"
-              alt="웹사이트와 Sport API는 Docker Compose, 팀 카드는 Lambda, 정적 리소스는 CloudFront와 S3 사용. TQQQ는 ECS Fargate 태스크 분리 설계" />
+              alt="웹사이트는 ECS Fargate의 같은 태스크에 cloudflared와 Next.js 배치. TQQQ는 별도 클러스터에서 대시보드와 cloudflared를 같은 태스크에, 엔진을 별도 태스크에 배치. API Nginx와 Sport API는 Docker Compose, 팀 카드는 Lambda, 정적 리소스는 CloudFront와 S3 사용" />
             <details>
               <summary>공급자별 자원과 서비스 배치</summary>
               {cloud.map(({ provider, rows }) => (
@@ -125,11 +125,13 @@ export default function InfrastructurePage() {
         ))}
       </section>
 
-      <p className="infrastructure-source">
-        <a href={`https://github.com/DaLae37/Infrastructure/tree/${commit}/docs/architecture`}>
-          공개 인프라 모델
-        </a>
-      </p>
+      {commit && (
+        <p className="infrastructure-source">
+          <a href={`https://github.com/DaLae37/Infrastructure/tree/${commit}/docs/architecture`}>
+            공개 인프라 모델
+          </a>
+        </p>
+      )}
     </div>
   );
 }

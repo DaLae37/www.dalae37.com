@@ -1,17 +1,23 @@
 // Manual import: node scripts/import-infrastructure.mjs ../Infrastructure [reviewed-revision]
+// Use --worktree in place of a revision to preview unpublished public data without a commit link.
 // Without a revision, reproduce the commit recorded in the website snapshot.
 // Render the companion SVG again if diagrams/www-infrastructure.mmd changes.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const snapshotPath = new URL("../src/data/infrastructure.json", import.meta.url);
 const [repository, revision] = process.argv.slice(2);
 assert(repository, "Infrastructure 저장소 경로가 필요합니다.");
 const source = revision ?? JSON.parse(readFileSync(snapshotPath, "utf8")).commit;
-const commit = execFileSync("git", ["-C", repository, "rev-parse", "--verify", "--end-of-options", `${source}^{commit}`], { encoding: "utf8" }).trim();
+assert(source, "공개 커밋 또는 로컬 미리보기용 --worktree를 지정하세요.");
+const commit = source === "--worktree" ? null : execFileSync("git", [
+  "-C", repository, "rev-parse", "--verify", "--end-of-options", `${source}^{commit}`,
+], { encoding: "utf8" }).trim();
 
 function readSource(path) {
+  if (!commit) return readFileSync(join(repository, path), "utf8");
   return execFileSync("git", ["-C", repository, "show", `${commit}:${path}`], { encoding: "utf8" });
 }
 
@@ -21,15 +27,22 @@ function readModel(path) {
 
 // Ruby's standard YAML parser is also used by the upstream architecture tools.
 // Only explicitly selected names, placements and labels go into the snapshot.
-const inventory = JSON.parse(execFileSync("ruby", ["-ryaml", "-rjson", "-e",
-  'puts JSON.generate(YAML.safe_load(STDIN.read).fetch("infrastructure"))',
-], { input: readSource("infrastructure.yaml"), encoding: "utf8" }));
+function readInventory(path) {
+  return JSON.parse(execFileSync("ruby", ["-ryaml", "-rjson", "-e",
+    'puts JSON.generate(YAML.safe_load(STDIN.read).fetch("infrastructure"))',
+  ], { input: readSource(path), encoding: "utf8" }));
+}
+
+const inventory = {
+  ...readInventory("infrastructure.yaml"),
+  home: readInventory("infrastructure.home.yaml").home,
+};
 
 function resource(ref) {
   let item = inventory;
   for (const part of ref.split(".")) {
     item = item[part];
-    assert(item && item.public !== false, `공개 인벤토리 참조: ${ref}`);
+    assert(item && item.public !== false && (item.state ?? "as_is") === "as_is", `현재 공개 인벤토리 참조: ${ref}`);
   }
   return item;
 }
@@ -71,10 +84,11 @@ function flow(key, id) {
   return { name: item.name, steps };
 }
 
-function deployment(key, role) {
+function deployment(key, role, system) {
   const id = `component.${key}.${role}`;
   const item = models[key].deployments.find((item) => item.component === id && current(item));
   assert(item, `현재 공개 배포: ${id}`);
+  if (system) assert.equal(item.system, system);
   return { component: node(id).name, system: node(item.system).name };
 }
 
@@ -129,41 +143,68 @@ const origin = flow("resource", "cache-miss").steps.at(-1);
 const order = flow("tqqq", "order").steps[0];
 const record = flow("tqqq", "record").steps[0];
 
-const webHost = deployment("www", "next");
-const webProxy = deployment("www", "nginx");
+const webHost = deployment("www", "next", "system.www-cluster");
+const webConnector = deployment("www", "connector", "system.www-cluster");
 const apiHost = deployment("api", "sport");
 const apiProxy = deployment("api", "nginx");
-const dashboardHost = deployment("tqqq", "dashboard");
-const connector = deployment("tqqq", "connector");
-const worker = deployment("tqqq", "engine");
+const dashboardHost = deployment("tqqq", "dashboard", "system.tqqq-cluster");
+const connector = deployment("tqqq", "connector", "system.tqqq-cluster");
+const worker = deployment("tqqq", "engine", "system.tqqq-cluster");
 const database = deployment("tqqq", "postgres");
-assert.equal(webHost.system, webProxy.system);
 assert.equal(apiHost.system, apiProxy.system);
-assert.equal(dashboardHost.system, connector.system);
-assert.equal(dashboardHost.system, worker.system);
-for (const id of ["was01", "was02"]) assert.equal(resource(`aws.compute.${id}`).service, "lambda");
+assert.equal(resource("aws.compute.ecc01").service, "ec2");
+for (const id of ["lambda01", "lambda02"]) assert.equal(resource(`aws.compute.${id}`).service, "lambda");
 
-const { api: apiModel, resource: assetModel, tqqq: tradingModel } = models;
+for (const [key, system] of [["api", "system.api-host"], ["resource", "system.resource-cdn"]]) {
+  const record = resource(`cloudflare.dns.records.${key}`);
+  assert.equal(record.proxied, true);
+  assert.equal(record.fqdn, models[key].service.domain);
+  assert.equal(record.target, node(system).inventory_ref);
+}
+for (const key of ["www", "tqqq"]) {
+  const ref = node(`system.${key}-cluster`).inventory_ref;
+  const cluster = resource(ref);
+  const route = resource(`cloudflare.tunnel.routes.${key}`);
+  assert.notEqual(resource("cloudflare.dns.records")[key]?.proxied, true);
+  assert.equal(route.fqdn, models[key].service.domain);
+  assert.equal(route.target, ref);
+  assert.equal(cluster.service, "ecs");
+  assert.equal(cluster.launch_type, "fargate");
+  assert.equal(cluster.location, "seoul");
+}
+const webCluster = node("system.www-cluster").inventory_ref;
+assert.notEqual(webCluster, node("system.tqqq-cluster").inventory_ref);
+assert.equal(resource(`${webCluster}.services.www`).domain, models.www.service.domain);
+const tunnel = node("system.cloudflare-tunnel").name;
+for (const steps of [www.steps, local]) {
+  assert.deepEqual(steps.map(({ from, to }) => [from, to]), [
+    [node("actor.browser").name, tunnel], [tunnel, webConnector.component], [webConnector.component, webHost.component],
+  ]);
+}
+assert.equal(rewrite.at(-1).from, webHost.component);
+assert.equal(rewrite.at(-1).to, direct.to);
+
+const { api: apiModel, resource: assetModel } = models;
 const cloud = [
   { provider: "Cloudflare", rows: [
-    [www.steps[0].to, "웹사이트·Sport API·정적 리소스 도메인의 요청 전달"],
-    [dashboard.steps[0].to, `${tradingModel.service.domain} 대시보드 연결`],
+    ["DNS · 프록시", `공개 도메인 연결. ${apiModel.service.domain}과 ${assetModel.service.domain}에만 공통 프록시 적용`],
+    [tunnel, "웹사이트와 TQQQ 대시보드에 각각 독립된 터널 커넥터 배치"],
   ] },
   { provider: "AWS", rows: [
-    ["Amazon VPC", "AWS 서비스의 가상 네트워크"],
-    [webHost.system, `${webProxy.component}와 ${webHost.component}를 같은 EC2에 배치`],
-    [team.to, "웹사이트 홈에 표시할 팀 카드 HTML 생성"],
-    [origin.from, `${assetModel.service.domain}의 이미지·PDF 캐시`],
-    [origin.to, "CloudFront 캐시에 없는 파일의 원본 저장소"],
-    [worker.system, "TQQQ 대시보드와 엔진을 별도 태스크에 배치하는 설계"],
-    [database.system, "TQQQ 주문 이벤트와 체결 상태 저장 설계"],
+    ["EC2", "서울 리전에 기존 웹 서버 인스턴스 보유"],
+    [team.to, "서울 리전에서 팀별 경기 정보를 HTML 카드로 변환"],
+    [worker.system, "서울 리전에서 웹사이트와 TQQQ 대시보드·엔진을 서로 다른 클러스터에 배포"],
+    [database.system, "서울 리전에 TQQQ 주문 이벤트와 체결 상태 저장 설계"],
+    [origin.from, `${assetModel.service.domain}의 이미지와 PDF를 캐시해 전 세계에 배포`],
+    [origin.to, "서울 리전에 이미지와 PDF 원본 저장"],
+    ["Amazon VPC", "서울 리전의 AWS 서비스용 가상 네트워크"],
   ] },
   { provider: "Google Cloud", rows: [
-    ["Google Cloud VPC", "Sport API 서버의 가상 네트워크"],
-    [apiHost.system, `${apiModel.service.domain}의 ${apiProxy.component}와 ${apiHost.component} 배치`],
+    [apiHost.system, `오리건 리전에서 Docker Compose로 ${apiProxy.component}와 ${apiHost.component} 배치`],
+    ["Google Cloud VPC", "오리건 리전의 Sport API 서버를 연결하는 글로벌 가상 네트워크"],
   ] },
   { provider: "Azure", rows: [
-    [node("system.azure-sql").name, "웹사이트 연동 예정"],
+    [node("system.azure-sql").name, "서울 리전의 데이터베이스와 웹사이트 연동 예정"],
     ["네트워크 주소 공간", "서울 리전 네트워크 설계"],
   ] },
 ];
@@ -174,24 +215,26 @@ function service(key, description, overview, diagrams, rows) {
 }
 
 const services = [
-  service("www", "프로필·프로젝트·인프라·웹 게임 제공", `웹 페이지 · ${webProxy.component} → ${webHost.component}`, [
+  service("www", "프로필·프로젝트·인프라·웹 게임 제공", `${tunnel} → ${webConnector.component} → ${webHost.component}`, [
     { title: `일반 페이지 · ${www.name}`, steps: [
-      [www.steps[0].from, "페이지 요청"], [www.steps[0].to, "엣지 프록시"],
-      [webProxy.component, "웹사이트 진입점"], [webHost.component, "페이지 HTML 생성"],
+      [www.steps[0].from, www.steps[0].request], [www.steps[0].to, www.steps[1].request],
+      [webConnector.component, www.steps[2].request], [webHost.component, "페이지 HTML 생성 후 역순으로 반환"],
     ], image: "/architecture/www-page.svg" },
     { title: "홈 팀 카드", steps: [
       [`${team.from} 서버`, "팀별 서명 요청"], [team.to, "JSON을 카드 HTML로 변환"], [apiHost.component, "팀별 순위·경기 JSON 반환"],
     ], image: "/architecture/www-team-card.svg" },
     { title: "내장 PDF 뷰어·다운로드", steps: [
-      [local[0].from, "내장 뷰어·다운로드"], ["Cloudflare · Nginx", "웹사이트 진입점"],
-      [webHost.component, "원본 경로로 변환"], ["PDF 원본", "RESOURCE_URL 설정 시"],
+      [local[0].from, local[0].request], [local[0].to, `${local[1].to}를 통해 경로 전달`],
+      [local[2].to, "빌드 시 RESOURCE_URL이 있으면 /resource 접두사 제거"], ["PDF 원본", "RESOURCE_URL 설정 시에만 요청 전달"],
     ], image: "/architecture/www-pdf.svg" },
   ], [
-    ["일반 페이지", `${webProxy.component}가 ${webHost.component}에 경로 전달, 페이지 HTML 반환`],
-    ["홈 팀 카드", `${team.from}에서 팀별 Lambda 호출, ${apiHost.component}의 경기 정보로 만든 ${team.response} 표시. 요청 실패 시 해당 팀의 대체 화면 표시`],
+    ["일반 페이지", `${tunnel}에서 ${webConnector.component}를 거쳐 ${webHost.component}로 요청 전달. ${webHost.component}가 생성한 HTML은 역순으로 브라우저에 반환`],
+    ["ECS Fargate", `AWS 서울 리전의 두 가용 영역에 걸쳐 퍼블릭 서브넷 지정. 같은 태스크에 ${webConnector.component}와 ${webHost.component} 컨테이너 배치`],
+    ["컨테이너 시작 순서", `${webHost.component}의 /healthz 응답으로 website 컨테이너가 HEALTHY 상태가 되면 ${webConnector.component} 시작`],
+    ["홈 팀 카드", `${team.from}에서 팀별 Lambda에 서명된 GET 요청. Lambda가 ${apiHost.component}에서 조회한 경기 정보를 ${team.response}로 변환. 요청 실패 시 해당 팀의 대체 화면 표시`],
     ["홈 로고·새 창 PDF", `RESOURCE_URL 설정 시 브라우저에서 ${direct.to}에 직접 요청, 미설정 시 같은 도메인의 /resource/... 요청`],
     ["내장 PDF 뷰어·다운로드", `항상 ${local[0].request}`],
-    ["Next.js rewrite", "빌드 시 RESOURCE_URL이 있으면 /resource 접두사를 제거한 경로로 원본에 요청. 값이 없으면 같은 도메인에서 처리"],
+    ["Next.js rewrite", "빌드 시 RESOURCE_URL이 있으면 /resource 접두사를 제거하고 원본으로 요청 전달. 미설정 시 외부 전달 규칙 없음"],
   ]),
   service("api", "팀별 순위와 다음 경기를 JSON으로 반환", `경기 정보 · ${apiProxy.component} → ${apiHost.component}`, [
     { title: "팀별 조회 · /sport 요청", steps: [
@@ -223,7 +266,7 @@ const services = [
     ], image: "/architecture/tqqq-engine.svg" },
   ], [
     ["대시보드 조회", `엔진 ${dashboard.steps.at(-1).request}. 브라우저에서 TradingView 차트를 별도로 로드`],
-    ["배포 설계", `${dashboardHost.system}에서 ${connector.component}와 대시보드를 같은 태스크에 배치하고 엔진은 별도 태스크로 분리`],
+    ["ECS Fargate", `웹사이트와 별도의 클러스터 사용. 대시보드와 ${connector.component}는 같은 태스크에 배치하고 엔진은 별도 태스크에 배치`],
     ["자동매매 워커", `주기적으로 전략을 평가하고 주문 조건 충족 시 ${order.to} 호출`],
     ["거래 기록", `${database.system}에 ${record.request}`],
     ["이전 계획", "데이터베이스는 RDS에서 홈 서버 PostgreSQL로, 엔진은 ECS에서 EC2의 Docker로 이전 예정"],
