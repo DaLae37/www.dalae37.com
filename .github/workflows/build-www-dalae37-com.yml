@@ -305,7 +305,7 @@ jobs:
 
   deploy:
     name: Deploy website to ECS (${{ needs.merge.outputs.deployment_version }})
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.merge.result == 'success' && needs.merge.outputs.deployment_image != '' && vars.ECS_SERVICE != ''
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.merge.result == 'success' && needs.merge.outputs.deployment_image != '' && vars.ECS_DEPLOY_ENABLED == 'true'
     needs: merge
     runs-on: ubuntu-24.04
     timeout-minutes: 50
