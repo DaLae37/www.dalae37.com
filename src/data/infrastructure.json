@@ -1,5 +1,5 @@
 {
-  "commit": "033ebeb7a847ca1b65b7e914c68c8f724e89c300",
+  "commit": "94ba81de4d9675920398e67df5862f08fcfe483e",
   "home": {
     "network": [
       "라우터",
@@ -54,12 +54,12 @@
       "provider": "Cloudflare",
       "rows": [
         [
-          "Cloudflare Edge",
-          "웹사이트·Sport API·정적 리소스 도메인의 요청 전달"
+          "DNS · 프록시",
+          "공개 도메인 연결. api.dalae37.com과 resource.dalae37.com에만 공통 프록시 적용"
         ],
         [
           "Cloudflare Tunnel",
-          "tqqq.dalae37.com 대시보드 연결"
+          "웹사이트와 TQQQ 대시보드에 각각 독립된 터널 커넥터 배치"
         ]
       ]
     },
@@ -67,32 +67,32 @@
       "provider": "AWS",
       "rows": [
         [
-          "Amazon VPC",
-          "AWS 서비스의 가상 네트워크"
-        ],
-        [
-          "AWS EC2 웹 서버",
-          "웹 Nginx와 Next.js를 같은 EC2에 배치"
+          "EC2",
+          "서울 리전에 기존 웹 서버 인스턴스 보유"
         ],
         [
           "팀 카드 Lambda",
-          "웹사이트 홈에 표시할 팀 카드 HTML 생성"
-        ],
-        [
-          "CloudFront",
-          "resource.dalae37.com의 이미지·PDF 캐시"
-        ],
-        [
-          "Amazon S3",
-          "CloudFront 캐시에 없는 파일의 원본 저장소"
+          "서울 리전에서 팀별 경기 정보를 HTML 카드로 변환"
         ],
         [
           "ECS Fargate",
-          "TQQQ 대시보드와 엔진을 별도 태스크에 배치하는 설계"
+          "서울 리전에서 웹사이트와 TQQQ 대시보드·엔진을 서로 다른 클러스터에 배포"
         ],
         [
           "RDS PostgreSQL",
-          "TQQQ 주문 이벤트와 체결 상태 저장 설계"
+          "서울 리전에 TQQQ 주문 이벤트와 체결 상태 저장 설계"
+        ],
+        [
+          "CloudFront",
+          "resource.dalae37.com의 이미지와 PDF를 캐시해 전 세계에 배포"
+        ],
+        [
+          "Amazon S3",
+          "서울 리전에 이미지와 PDF 원본 저장"
+        ],
+        [
+          "Amazon VPC",
+          "서울 리전의 AWS 서비스용 가상 네트워크"
         ]
       ]
     },
@@ -100,12 +100,12 @@
       "provider": "Google Cloud",
       "rows": [
         [
-          "Google Cloud VPC",
-          "Sport API 서버의 가상 네트워크"
+          "GCP Compute Engine API 서버",
+          "오리건 리전에서 Docker Compose로 API Nginx와 Sport API 배치"
         ],
         [
-          "GCP Compute Engine API 서버",
-          "api.dalae37.com의 API Nginx와 Sport API 배치"
+          "Google Cloud VPC",
+          "오리건 리전의 Sport API 서버를 연결하는 글로벌 가상 네트워크"
         ]
       ]
     },
@@ -114,7 +114,7 @@
       "rows": [
         [
           "Azure SQL Database",
-          "웹사이트 연동 예정"
+          "서울 리전의 데이터베이스와 웹사이트 연동 예정"
         ],
         [
           "네트워크 주소 공간",
@@ -128,26 +128,26 @@
       "key": "www",
       "domain": "www.dalae37.com",
       "description": "프로필·프로젝트·인프라·웹 게임 제공",
-      "overview": "웹 페이지 · 웹 Nginx → Next.js",
+      "overview": "Cloudflare Tunnel → cloudflared → Next.js",
       "diagrams": [
         {
           "title": "일반 페이지 · GET /infrastructure",
           "steps": [
             [
               "브라우저",
-              "페이지 요청"
+              "웹 페이지 요청"
             ],
             [
-              "Cloudflare Edge",
-              "엣지 프록시"
+              "Cloudflare Tunnel",
+              "터널을 통한 요청 전달"
             ],
             [
-              "웹 Nginx",
-              "웹사이트 진입점"
+              "cloudflared",
+              "페이지 경로 전달"
             ],
             [
               "Next.js",
-              "페이지 HTML 생성"
+              "페이지 HTML 생성 후 역순으로 반환"
             ]
           ],
           "image": "/architecture/www-page.svg"
@@ -175,19 +175,19 @@
           "steps": [
             [
               "브라우저",
-              "내장 뷰어·다운로드"
+              "같은 도메인의 /resource/... 요청"
             ],
             [
-              "Cloudflare · Nginx",
-              "웹사이트 진입점"
+              "Cloudflare Tunnel",
+              "cloudflared를 통해 경로 전달"
             ],
             [
               "Next.js",
-              "원본 경로로 변환"
+              "빌드 시 RESOURCE_URL이 있으면 /resource 접두사 제거"
             ],
             [
               "PDF 원본",
-              "RESOURCE_URL 설정 시"
+              "RESOURCE_URL 설정 시에만 요청 전달"
             ]
           ],
           "image": "/architecture/www-pdf.svg"
@@ -196,11 +196,19 @@
       "rows": [
         [
           "일반 페이지",
-          "웹 Nginx가 Next.js에 경로 전달, 페이지 HTML 반환"
+          "Cloudflare Tunnel에서 cloudflared를 거쳐 Next.js로 요청 전달. Next.js가 생성한 HTML은 역순으로 브라우저에 반환"
+        ],
+        [
+          "ECS Fargate",
+          "AWS 서울 리전의 두 가용 영역에 걸쳐 퍼블릭 서브넷 지정. 같은 태스크에 cloudflared와 Next.js 컨테이너 배치"
+        ],
+        [
+          "컨테이너 시작 순서",
+          "Next.js의 /healthz 응답으로 website 컨테이너가 HEALTHY 상태가 되면 cloudflared 시작"
         ],
         [
           "홈 팀 카드",
-          "Next.js에서 팀별 Lambda 호출, Sport API의 경기 정보로 만든 카드 HTML 표시. 요청 실패 시 해당 팀의 대체 화면 표시"
+          "Next.js에서 팀별 Lambda에 서명된 GET 요청. Lambda가 Sport API에서 조회한 경기 정보를 카드 HTML로 변환. 요청 실패 시 해당 팀의 대체 화면 표시"
         ],
         [
           "홈 로고·새 창 PDF",
@@ -212,7 +220,7 @@
         ],
         [
           "Next.js rewrite",
-          "빌드 시 RESOURCE_URL이 있으면 /resource 접두사를 제거한 경로로 원본에 요청. 값이 없으면 같은 도메인에서 처리"
+          "빌드 시 RESOURCE_URL이 있으면 /resource 접두사를 제거하고 원본으로 요청 전달. 미설정 시 외부 전달 규칙 없음"
         ]
       ]
     },
@@ -354,8 +362,8 @@
           "엔진 읽기 API로 보유 현황과 거래 이력 조회. 브라우저에서 TradingView 차트를 별도로 로드"
         ],
         [
-          "배포 설계",
-          "ECS Fargate에서 cloudflared와 대시보드를 같은 태스크에 배치하고 엔진은 별도 태스크로 분리"
+          "ECS Fargate",
+          "웹사이트와 별도의 클러스터 사용. 대시보드와 cloudflared는 같은 태스크에 배치하고 엔진은 별도 태스크에 배치"
         ],
         [
           "자동매매 워커",
@@ -377,18 +385,18 @@
     "steps": [
       {
         "from": "브라우저",
-        "to": "Cloudflare Edge",
+        "to": "Cloudflare Tunnel",
         "request": "웹 페이지 요청",
         "response": "페이지 HTML"
       },
       {
-        "from": "Cloudflare Edge",
-        "to": "웹 Nginx",
-        "request": "원본 페이지 요청",
+        "from": "Cloudflare Tunnel",
+        "to": "cloudflared",
+        "request": "터널을 통한 요청 전달",
         "response": "페이지 HTML"
       },
       {
-        "from": "웹 Nginx",
+        "from": "cloudflared",
         "to": "Next.js",
         "request": "페이지 경로 전달",
         "response": "페이지 HTML"
