@@ -9,6 +9,7 @@ AGENTS.md
 CLAUDE.md
 .gitignore
 deploy
+docs/deployment
 *.tsbuildinfo
 coverage
 out

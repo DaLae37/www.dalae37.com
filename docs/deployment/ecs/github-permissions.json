@@ -1,0 +1,51 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "ecs:DescribeServices",
+        "ecs:UpdateService"
+      ],
+      "Resource": "arn:aws:ecs:ap-northeast-2:REPLACE_ACCOUNT_ID:service/REPLACE_ECS_CLUSTER/REPLACE_ECS_SERVICE"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "ecs:DescribeTaskDefinition",
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-northeast-2"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "ecs:RegisterTaskDefinition",
+      "Resource": "arn:aws:ecs:ap-northeast-2:REPLACE_ACCOUNT_ID:task-definition/REPLACE_ECS_SERVICE:*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": "ecs:TagResource",
+      "Resource": "arn:aws:ecs:ap-northeast-2:REPLACE_ACCOUNT_ID:task-definition/REPLACE_ECS_SERVICE:*",
+      "Condition": {
+        "StringEquals": {
+          "ecs:CreateAction": "RegisterTaskDefinition"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": [
+        "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_TASK_ROLE_NAME",
+        "arn:aws:iam::REPLACE_ACCOUNT_ID:role/REPLACE_EXECUTION_ROLE_NAME"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ecs-tasks.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

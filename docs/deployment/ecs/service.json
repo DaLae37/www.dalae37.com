@@ -1,0 +1,28 @@
+{
+  "cluster": "REPLACE_ECS_CLUSTER",
+  "serviceName": "REPLACE_ECS_SERVICE",
+  "taskDefinition": "REPLACE_ECS_SERVICE",
+  "desiredCount": 1,
+  "launchType": "FARGATE",
+  "platformVersion": "1.4.0",
+  "enableExecuteCommand": false,
+  "deploymentConfiguration": {
+    "minimumHealthyPercent": 100,
+    "maximumPercent": 200,
+    "deploymentCircuitBreaker": {
+      "enable": true,
+      "rollback": true
+    }
+  },
+  "networkConfiguration": {
+    "awsvpcConfiguration": {
+      "assignPublicIp": "ENABLED",
+      "subnets": [
+        "REPLACE_PUBLIC_SUBNET_ID"
+      ],
+      "securityGroups": [
+        "REPLACE_WEBSITE_SECURITY_GROUP_ID"
+      ]
+    }
+  }
+}

@@ -59,13 +59,22 @@ npm run build
 
 이 프로젝트는 다음과 같은 환경을 사용함
 
-* **Node.js:** 26.13.0 LTS (Lithium), `.nvmrc`로 고정
-* **npm:** 11.20.0 (Node.js 26.13.0에 포함)
+* **Node.js:** 26.15.1 LTS (Lithium), `.nvmrc`로 고정
+* **npm:** 11.21.3 (Node.js 26.15.1에 포함)
 * **Next.js:** 16.3.4
 * **React:** 19.2.8
 * **TypeScript:** 5.9
 * **Container:** Docker
 
+## 관련 문서
+
+- [디자인 시스템](docs/agent/DESIGN.md) · [프로젝트 상세 콘텐츠](content/README.md)
+- [ECS 배포](docs/deployment/ECS_DEPLOYMENT.md)
+
 ## 라이선스 (License)
 
 [BSD 3-Clause](LICENSE)
+
+## 개발
+
+이 프로젝트는 OpenAI Codex를 활용하여 개발되었습니다.
