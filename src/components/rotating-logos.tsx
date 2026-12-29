@@ -14,10 +14,7 @@ type RotatingLogosProps = {
 };
 
 export function RotatingLogos({ sources }: RotatingLogosProps) {
-  const [paused, setPaused] = useState<Record<LogoId, boolean>>({
-    dl: true,
-    amazing: true,
-  });
+  const [paused, setPaused] = useState<Partial<Record<LogoId, boolean>>>({});
 
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,7 +33,7 @@ export function RotatingLogos({ sources }: RotatingLogosProps) {
     <div className="home-logos" aria-label="DaLae37 로고">
       {logos.map((logo) => (
         <button
-          className={`logo-orbit${paused[logo.id] ? " is-paused" : ""}`}
+          className="logo-orbit"
           type="button"
           key={logo.id}
           onClick={() => toggleLogo(logo.id)}

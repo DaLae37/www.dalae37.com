@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { IconHintLink } from "@/components/icon-hint-link";
 import { BlogIcon, GithubIcon, YoutubeIcon } from "@/components/icons";
 import { site } from "@/config/site";
@@ -14,9 +15,19 @@ const socialIcons = {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeaderState = () => setIsScrolled(window.scrollY > 0);
+
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateHeaderState);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="DaLae37's website — 홈">
           <span className="brand-label">

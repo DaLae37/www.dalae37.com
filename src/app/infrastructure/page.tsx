@@ -57,7 +57,7 @@ export default function InfrastructurePage() {
         action={
           <div className="document-actions">
             <a
-              className="button"
+              className="infrastructure-repository"
               href="https://github.com/DaLae37/Infrastructure"
               target="_blank"
               rel="noreferrer noopener"
