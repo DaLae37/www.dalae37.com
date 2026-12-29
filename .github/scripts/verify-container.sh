@@ -3,14 +3,15 @@ set -euo pipefail
 
 image="$1"
 platform="$2"
+node_version="v$(<.nvmrc)"
 arch="${platform#linux/}"
 if [[ "$arch" == amd64 ]]; then arch=x64; fi
 
 docker run --rm --platform "$platform" --entrypoint node "$image" -e '
   console.log({ node: process.version, arch: process.arch, lts: process.release.lts });
-  if (process.version !== "v26.13.0" || process.arch !== process.argv[1] ||
+  if (process.version !== process.argv[2] || process.arch !== process.argv[1] ||
       process.release.lts !== "Lithium" || process.getuid() === 0) process.exit(1);
-' "$arch"
+' "$arch" "$node_version"
 
 container="$(docker run -d --platform "$platform" "$image")"
 trap 'docker logs "$container"; docker rm -f "$container" >/dev/null' EXIT
