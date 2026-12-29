@@ -61,7 +61,7 @@ npm run build
 
 * **Node.js:** 26.15.1 LTS (Lithium), `.nvmrc`로 고정
 * **npm:** 11.21.3 (Node.js 26.15.1에 포함)
-* **Next.js:** 16.3.4
+* **Next.js:** 16.4.5
 * **React:** 19.2.8
 * **TypeScript:** 5.9
 * **Container:** Docker
