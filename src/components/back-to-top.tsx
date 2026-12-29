@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { ArrowIcon } from "@/components/icons";
 
 export function BackToTop() {
   const pathname = usePathname();
@@ -12,7 +13,7 @@ export function BackToTop() {
   return (
     <div className="main-back-to-top">
       <a className="back-to-top" href="#top" aria-label="페이지 맨 위로 이동">
-        <span aria-hidden="true">↑</span>
+        <ArrowIcon />
       </a>
     </div>
   );

@@ -36,6 +36,7 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
   const [query, setQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState<ProjectBrowserItem | null>(null);
   const [screenshotIndex, setScreenshotIndex] = useState(0);
+  const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -62,6 +63,7 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
   useEffect(() => {
     if (selectedProject && dialogRef.current && !dialogRef.current.open) {
       dialogRef.current.showModal();
+      dialogRef.current.scrollTop = 0;
     }
   }, [selectedProject]);
 
@@ -69,9 +71,15 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
     <>
       <div className="project-toolbar" role="search">
         <label className="project-search" htmlFor="project-search-input">
-          <span>프로젝트 검색</span>
+          <span className="visually-hidden">프로젝트 검색</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 5 5" />
+          </svg>
           <input
+            ref={searchRef}
             id="project-search-input"
+            name="project-search"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -114,7 +122,14 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
       ) : (
         <div className="project-empty" id="project-results">
           <p>검색 조건에 맞는 프로젝트가 없습니다.</p>
-          <button className="button" type="button" onClick={() => setQuery("")}>
+          <button
+            className="button"
+            type="button"
+            onClick={() => {
+              setQuery("");
+              searchRef.current?.focus();
+            }}
+          >
             검색 지우기
           </button>
         </div>
@@ -125,7 +140,6 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
         id="project-dialog"
         ref={dialogRef}
         aria-labelledby="project-dialog-title"
-        aria-describedby="project-dialog-description"
         onClick={(event) => {
           if (event.target === event.currentTarget) {
             event.currentTarget.close();
@@ -141,17 +155,22 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
             <div className="project-dialog-body">
               <header className="project-dialog-header">
                 <div>
-                  <p>프로젝트</p>
                   <h2 id="project-dialog-title">{selectedProject.title}</h2>
+                  <ProjectTags project={selectedProject} />
                 </div>
                 <form method="dialog">
-                  <button className="project-dialog-close" type="submit">
+                  <button className="button project-dialog-close" type="submit">
                     닫기
                   </button>
                 </form>
               </header>
 
-              <ProjectTags project={selectedProject} />
+              <div className="project-dialog-media" data-compact={selectedProject.compactPreview}>
+                <img
+                  src={selectedProject.screenshots[screenshotIndex].url}
+                  alt={selectedProject.screenshots[screenshotIndex].caption}
+                />
+              </div>
 
               {selectedProject.screenshots.length > 1 ? (
                 <div className="project-screenshots" role="group" aria-label="스크린샷 선택">
@@ -169,14 +188,7 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
                 </div>
               ) : null}
 
-              <div className="project-dialog-media" data-compact={selectedProject.compactPreview}>
-                <img
-                  src={selectedProject.screenshots[screenshotIndex].url}
-                  alt={selectedProject.screenshots[screenshotIndex].caption}
-                />
-              </div>
-
-              <p className="project-dialog-description" id="project-dialog-description">
+              <p className="project-dialog-description">
                 {selectedProject.description ?? "프로젝트 설명을 준비 중입니다."}
               </p>
 
@@ -187,7 +199,7 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
                     {selectedProject.repositories.map((repository) => (
                       <li key={repository.url}>
                         <a
-                          className="button"
+                          className="project-repository-link"
                           href={repository.url}
                           target="_blank"
                           rel="noreferrer noopener"

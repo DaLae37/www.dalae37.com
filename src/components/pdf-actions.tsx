@@ -6,7 +6,7 @@ export function PdfActions({ path, title, openLabel }: { path: string; title: st
   return (
     <>
       <a
-        className="button"
+        className="button button-primary"
         href={`${resourceUrl(path)}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`}
         target="_blank"
         rel="noreferrer noopener"

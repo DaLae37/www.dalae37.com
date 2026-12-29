@@ -16,6 +16,7 @@ const notoSansKr = Noto_Sans_KR({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
+  icons: { icon: resourceUrl("/logo/dl-logo.png") },
   title: {
     default: site.title,
     template: `%s — ${site.name}`,
@@ -36,8 +37,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html id="top" lang="ko" className={notoSansKr.variable}>
       <body>
+        <a className="skip-link" href="#main">본문 바로가기</a>
         <SiteHeader />
-        <main className="site-main">
+        <main className="site-main" id="main" tabIndex={-1}>
           <div className="site-main-content">{children}</div>
           <BackToTop />
         </main>

@@ -20,7 +20,7 @@ function RequestFlow() {
     <figure className="infrastructure-flow">
       <figcaption><code>{flow.name}</code> 요청과 HTML 응답</figcaption>
       <div className="infrastructure-diagram" role="region" aria-label="서비스 요청 흐름도" tabIndex={0}>
-        <img src="/architecture/www-infrastructure.svg" alt="브라우저에서 Cloudflare Tunnel과 cloudflared를 거쳐 Next.js로 요청 전달. HTML은 역순으로 반환" />
+        <img src="/architecture/www-infrastructure.svg" width="740" height="440" alt="브라우저에서 Cloudflare Tunnel과 cloudflared를 거쳐 Next.js로 요청 전달. HTML은 역순으로 반환" />
       </div>
       <details>
         <summary>요청과 응답을 텍스트로 보기</summary>

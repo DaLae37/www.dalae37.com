@@ -36,7 +36,15 @@ export function FamilySite({ sites }: FamilySiteProps) {
   }, []);
 
   return (
-    <details className="family-site" ref={detailsRef}>
+    <details
+      className="family-site"
+      ref={detailsRef}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          event.currentTarget.open = false;
+        }
+      }}
+    >
       <summary>Family Site</summary>
       <ul className="family-site-list">
         {sites.map(({ href, label }) => (

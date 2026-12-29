@@ -24,7 +24,7 @@ function TeamCardFallback({ team }: { team: Team }) {
       className={`home-team-card-placeholder home-team-card-placeholder--${team.id}`}
       aria-label={`${team.name} 카드`}
     >
-      {team.id}
+      {team.name}
     </div>
   );
 }

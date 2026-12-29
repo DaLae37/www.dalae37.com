@@ -44,8 +44,6 @@ export default function PdfViewerCanvas({ fileUrl, title }: PdfViewerCanvasProps
     return () => resizeObserver.disconnect();
   }, []);
 
-  const pageWidth = Math.floor(containerWidth * 0.8);
-
   return (
     <div className="pdf-viewer-canvas" ref={containerRef}>
       <Document
@@ -63,11 +61,11 @@ export default function PdfViewerCanvas({ fileUrl, title }: PdfViewerCanvasProps
         )}
         onLoadSuccess={({ numPages }) => setPageCount(numPages)}
       >
-        {pageWidth > 0 && Array.from({ length: pageCount }, (_, index) => (
+        {containerWidth > 0 && Array.from({ length: pageCount }, (_, index) => (
           <Page
             key={`${fileUrl}-${index + 1}`}
             pageNumber={index + 1}
-            width={pageWidth}
+            width={containerWidth}
             devicePixelRatio={Math.min(2, window.devicePixelRatio || 1)}
             canvasBackground="#ffffff"
             renderAnnotationLayer={false}

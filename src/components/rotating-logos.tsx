@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const logos = [
   { id: "dl", alt: "DL 로고" },
@@ -15,9 +15,18 @@ type RotatingLogosProps = {
 
 export function RotatingLogos({ sources }: RotatingLogosProps) {
   const [paused, setPaused] = useState<Record<LogoId, boolean>>({
-    dl: false,
-    amazing: false,
+    dl: true,
+    amazing: true,
   });
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setPaused({ dl: motion.matches, amazing: motion.matches });
+
+    updateMotion();
+    motion.addEventListener("change", updateMotion);
+    return () => motion.removeEventListener("change", updateMotion);
+  }, []);
 
   const toggleLogo = (id: LogoId) => {
     setPaused((current) => ({ ...current, [id]: !current[id] }));
