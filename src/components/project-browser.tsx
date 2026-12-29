@@ -188,9 +188,18 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
                 </div>
               ) : null}
 
-              <p className="project-dialog-description">
-                {selectedProject.description ?? "프로젝트 설명을 준비 중입니다."}
-              </p>
+              <div className="project-dialog-description">
+                {(selectedProject.description ?? "프로젝트 설명을 준비 중입니다.").split("\n\n").map((paragraph) => {
+                  const [lead, ...lines] = paragraph.split("\n");
+
+                  return (
+                    <p key={lead}>
+                      {lines.length ? <strong>{lead}</strong> : lead}
+                      {lines.join("\n")}
+                    </p>
+                  );
+                })}
+              </div>
 
               {selectedProject.repositories.length ? (
                 <section className="project-dialog-repositories" aria-labelledby="project-dialog-repositories-title">

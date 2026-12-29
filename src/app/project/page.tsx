@@ -35,7 +35,7 @@ export default function ProjectPage() {
   });
 
   return (
-    <div className="section-shell page-stack">
+    <div className="section-shell page-stack project-page">
       <PageHeading
         title="프로젝트"
         action={

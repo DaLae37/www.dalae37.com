@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OpenIcon } from "@/components/icons";
 import { PageHeading } from "@/components/page-heading";
 import { webGames } from "@/data/webgames";
 import { gameUrl, resourceUrl } from "@/lib/resource";
@@ -23,7 +24,7 @@ export default function WebGamePage() {
               <img src={resourceUrl(game.image)} alt="" loading="lazy" />
             </div>
             <div className="game-content">
-              <h2>{game.title}</h2>
+              <h2>{game.title}<OpenIcon /></h2>
               <p>{game.subtitle}</p>
             </div>
           </a>

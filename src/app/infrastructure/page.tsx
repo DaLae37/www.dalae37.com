@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CloudDiagram, DetailDiagram, HomeDiagram, ServiceDiagram } from "@/components/infrastructure-diagrams";
+import { GithubIcon } from "@/components/icons";
+import { CloudDiagram, DetailDiagram, DiagramFrame, HomeDiagram, ServiceDiagram } from "@/components/infrastructure-diagrams";
 import { PageHeading } from "@/components/page-heading";
 import { PdfActions } from "@/components/pdf-actions";
 import infrastructure from "@/data/infrastructure.json";
@@ -19,9 +20,9 @@ function RequestFlow() {
   return (
     <figure className="infrastructure-flow">
       <figcaption><code>{flow.name}</code> 요청과 HTML 응답</figcaption>
-      <div className="infrastructure-diagram" role="region" aria-label="서비스 요청 흐름도" tabIndex={0}>
+      <DiagramFrame title="서비스 요청 흐름도">
         <img src="/architecture/www-infrastructure.svg" width="740" height="440" alt="브라우저에서 Cloudflare Tunnel과 cloudflared를 거쳐 Next.js로 요청 전달. HTML은 역순으로 반환" />
-      </div>
+      </DiagramFrame>
       <details>
         <summary>요청과 응답을 텍스트로 보기</summary>
         <ol>
@@ -62,6 +63,7 @@ export default function InfrastructurePage() {
               target="_blank"
               rel="noreferrer noopener"
             >
+              <GithubIcon />
               Infrastructure 저장소
             </a>
             <PdfActions path="/infrastructure/infrastructure.pdf" title="인프라구조" openLabel="인프라구조 PDF" />

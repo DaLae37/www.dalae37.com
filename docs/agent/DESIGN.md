@@ -1,3 +1,141 @@
+---
+name: www.dalae37.com
+description: DaLae37의 프로필, 프로젝트, 인프라와 웹 게임을 소개하는 개인 홈페이지
+colors:
+  accent: "#17653e"
+  accent-soft: "#e1f1e6"
+  on-accent: "#ffffff"
+  bg: "#e7eee8"
+  content-bg: "#ffffff"
+  surface: "#ffffff"
+  media-bg: "#edf2ed"
+  text: "#19271f"
+  muted: "#52635a"
+  line: "#d8e2da"
+  frame-line: "#c3d2c7"
+  control-line: "#738679"
+  hint-bg: "#20372a"
+  hint-text: "#ffffff"
+  pdf-shadow: "rgb(0 0 0 / 8%)"
+  menu-shadow: "rgb(0 0 0 / 12%)"
+  backdrop: "rgb(7 19 12 / 65%)"
+typography:
+  title:
+    fontFamily: "Noto Sans KR"
+    fontSize: "clamp(1.625rem, 1.25rem + 1vw, 2rem)"
+    fontWeight: 750
+    lineHeight: 1.4
+    letterSpacing: "-0.03em"
+  section:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1.375rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "-0.02em"
+  section-mobile:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.4
+    letterSpacing: "-0.02em"
+  project-title:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1.125rem"
+    fontWeight: 650
+    lineHeight: 1.45
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  navigation:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1rem"
+    fontWeight: 550
+    lineHeight: 1.65
+  navigation-current:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1rem"
+    fontWeight: 800
+    lineHeight: 1.65
+  metadata:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  footer:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.9375rem"
+    fontWeight: 500
+    lineHeight: 1.65
+  button:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.5
+  brand:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.4
+    letterSpacing: "-0.025em"
+  team-league:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.6875rem"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "0.025em"
+  team-label:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  team-schedule:
+    fontFamily: "Noto Sans KR"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  team-ranking:
+    fontFamily: "Noto Sans KR"
+    fontSize: "1.1875rem"
+    fontWeight: 850
+    lineHeight: 1
+rounded:
+  small: "0.25rem"
+  control: "0.375rem"
+  media: "0.5rem"
+  panel: "0.75rem"
+spacing:
+  action-gap: "0.5rem"
+  heading-gap: "1.5rem"
+  section-gap: "clamp(2rem, 4vw, 3.5rem)"
+  site-inset: "clamp(1.5rem, 2.5vw, 2rem)"
+components:
+  button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0.5rem 1rem"
+  button-primary:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    typography: "{typography.button}"
+    rounded: "{rounded.control}"
+    padding: "0.5rem 1rem"
+  search:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "0.5rem 0.875rem 0.5rem 2.625rem"
+  screenshot-selected:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.control}"
+    padding: "0.4375rem 0.5rem"
+---
+
 # www.dalae37.com 디자인 시스템
 
 ## Overview
@@ -7,11 +145,12 @@ DaLae37의 프로필, 프로젝트, 인프라와 웹 게임을 소개하는 개�
 - 메인에서는 DL과 Amazing 로고, 응원하는 구단을 함께 보여 준다.
 - 프로젝트와 웹 게임은 실제 실행 화면, 인프라는 구성도와 요청 흐름을 중심으로 배치한다.
 - 녹색과 Noto Sans KR을 유지한다. 색상과 굵기, 간격으로 정보의 순서를 구분한다.
-- 공통 스타일은 [globals.css](../../src/app/globals.css)에서 관리한다.
+
+공통 스타일은 [globals.css](../../src/app/globals.css), 색상 단계와 컴포넌트 예시는 [design.json](.impeccable/design.json)에서 관리한다.
 
 ## Colors
 
-기본값은 라이트 모드이며 `prefers-color-scheme: dark`에 따라 다크 모드를 적용한다.
+문서 상단의 색상은 라이트 모드 기준이다. `prefers-color-scheme: dark`에 따라 다크 모드를 적용한다.
 
 | CSS 변수 | 라이트 | 다크 | 용도 |
 | --- | --- | --- | --- |
@@ -30,60 +169,63 @@ DaLae37의 프로필, 프로젝트, 인프라와 웹 게임을 소개하는 개�
 | `--hint-bg` | `#20372a` | `#dcebe0` | 아이콘 도움말 배경 |
 | `--hint-text` | `#ffffff` | `#142219` | 아이콘 도움말 글자 |
 
-프로필과 인프라의 설명 및 표에는 같은 테마를 적용한다. PDF, 도면과 구단 엠블럼은 원본의 글자와 선이 보이도록 흰색 바탕을 유지한다.
+PDF, 도면과 구단 엠블럼은 다크 모드에서도 흰색 바탕을 유지한다.
 
 ## Typography
 
-- 문서 언어는 한국어(`lang="ko"`). [layout.tsx](../../src/app/layout.tsx)에서 Noto Sans KR 가변 글꼴을 불러온다.
-- 본문은 `1rem`, 행간은 `1.65`로 설정한다. 여러 문단으로 된 프로젝트 설명은 행간을 `1.75`로 넓힌다.
-- 페이지 제목은 `1.625rem`부터 `2rem`, 섹션 제목은 `1.25rem`을 사용한다. 제목의 행간은 `1.4`, 자간은 `-.02em`이다.
-- 프로젝트와 게임의 제목은 `1.125rem`, 분류와 푸터는 `.9375rem`, 버튼은 `.875rem`을 사용한다. 푸터의 글자 굵기는 `500`이다.
-- 한글은 `word-break: keep-all`로 어절을 유지한다. 한 줄보다 긴 저장소 이름과 주소는 `overflow-wrap: anywhere`로 줄을 바꾼다.
+- [layout.tsx](../../src/app/layout.tsx)에서 한국어(`lang="ko"`)와 Noto Sans KR 가변 글꼴을 적용한다.
+- 본문은 1rem, 행간은 1.65로 설정한다. 프로젝트 상세 설명은 1.75로 넓힌다.
+- 한글은 `word-break: keep-all`로 어절을 유지한다. 긴 저장소 이름과 주소는 `overflow-wrap: anywhere`로 줄을 바꾼다.
 - 프로젝트 이름과 기술명은 생략하지 않는다. 검색 결과 수에는 고정 폭 숫자를 적용한다.
 
 ## Layout
 
-헤더, 본문, 푸터의 폭은 `--site-width`로 맞춘다. 기본값은 `min(74rem, calc(100% - 2rem))`이다. 콘텐츠 폭은 이 값에서 좌우 안쪽 여백(`--site-inset`)을 뺀 값이다. 안쪽 여백은 양쪽에 각각 `clamp(1.5rem, 2.5vw, 2rem)`을 적용하며 본문에서는 1px 테두리도 이 여백에 포함한다. 섹션 간격은 `--section-gap`으로 `2rem`부터 `3.5rem`까지 조절한다.
+헤더, 본문, 푸터는 `--site-width`(`min(74rem, calc(100% - 2rem))`)로 맞춘다. 좌우 여백(`--site-inset`)에는 본문 테두리 1px을 포함한다. 섹션 간격은 `--section-gap`을 사용한다.
+
+`body`의 가용 폭과 글자 크기를 기준으로 배치를 전환한다. 도면과 구단 카드는 각각의 내부 폭을 기준으로 한다.
 
 | 조건 | 배치 |
 | --- | --- |
-| 기본 | 로고, 주 메뉴, 외부 링크를 한 줄에 배치. 프로젝트와 웹 게임은 3열 |
-| 너비 84rem 이하 | 본문과 겹치지 않도록 맨 위로 이동 버튼을 본문 끝에 배치 |
-| 너비 56rem 이하 | 주 메뉴를 두 번째 줄에 최대 22rem 너비로 배치. 기술 분류 아래에 항목을 표시. 프로젝트와 웹 게임은 2열 |
-| 너비 48rem 이하 | 좌우 바깥 여백 .75rem, 안쪽 여백 1.25rem. 도면과 설명, 상세 표를 세로로 배치. 서비스 흐름은 세로 목록으로 표시 |
-| 너비 38.75rem 이하 | 좌우 바깥 여백 .5rem, 안쪽 여백 .875rem. PDF 버튼과 스크린샷 선택 버튼은 2열로 배치. 썸네일은 최소 폭 15rem을 기준으로 1열 또는 2열 |
-| 높이 30rem 이하 | 헤더와 프로젝트 상세 제목의 상단 고정 해제 |
+| 기본 | 헤더 한 줄, 프로젝트와 웹 게임 3열 |
+| 84rem 이하 | 맨 위로 이동 버튼을 본문 끝에 배치 |
+| 60rem 이상 | 프로젝트 제목, PDF 버튼, 검색창과 결과 수를 한 줄에 배치 |
+| 58rem 이하 | 홈 서버 도면과 설명, 클라우드 도면을 세로로 배치 |
+| 56rem 이하 | 주 메뉴를 두 번째 줄에 배치(최대 22rem). 기술 분류 아래에 항목 표시. 프로젝트와 웹 게임 2열 |
+| 48rem 이하 | 좌우 바깥 여백 .75rem, 안쪽 여백 1.25rem. 상세 표와 서비스 흐름은 세로로 배치 |
+| 38.75rem 이하 | 바깥 여백 .5rem, 안쪽 여백 .875rem. PDF와 스크린샷 버튼 2열, 썸네일 최소 폭 15rem 기준 1~2열 |
+| 19.25rem 미만 | 주 메뉴 두 줄, PDF 버튼 1열, 온라인 프로필 3열 |
+| 15rem 미만 | 검색 아이콘 숨김, 스크린샷 버튼 1열 |
+| 높이 30rem 이하 | 헤더와 상세 창 제목의 상단 고정 해제 |
 
-기본 글자 크기 16px에서 너비 320, 390, 430, 768, 1024, 1440, 1920px와 각 분기점 앞뒤를 확인한다. 상세 구성도는 그림 안에서 좌우로 이동하고 페이지 전체는 화면 폭에 맞춘다.
+너비 320, 390, 430, 768, 1024, 1440, 1920px와 분기점 앞뒤에서 확인한다. 글자 크기를 125%, 150%로 키워도 메뉴와 버튼이 겹치지 않아야 한다.
 
 ## Elevation & Depth
 
-헤더는 바깥 배경과 같은 색을 사용하고 스크롤을 내리면 하단에 1px 선을 표시한다. 본문은 바깥 배경보다 밝게 하고 전체를 얇은 테두리로 감싼다. 기술 분류와 표의 행은 얇은 선으로 나눈다. Family Site 메뉴와 PDF 용지에만 약한 그림자를 사용한다. 상세 창이 열리면 뒤쪽을 어둡게 하고 본문 스크롤을 잠근다.
+헤더는 바깥 배경과 같은 색을 사용하고 스크롤을 내리면 하단에 1px 선을 표시한다. 본문은 밝은 배경과 얇은 테두리로 구분한다. PDF 용지와 Family Site 메뉴에만 약한 그림자를 사용한다. 상세 창이 열리면 뒤쪽을 어둡게 하고 본문 스크롤을 잠근다.
 
 ## Shapes
 
-버튼과 입력창의 모서리는 `.375rem`, 이미지와 구단 카드는 `--radius`(`.5rem`), 본문과 상세 창은 `.75rem`을 사용한다. 화면 너비가 `38.75rem` 이하면 본문의 모서리를 `--radius`로 줄인다. 맨 위로 이동 버튼은 원형이다.
+메뉴와 PDF 용지는 .25rem, 버튼과 입력창은 .375rem, 이미지와 구단 카드는 `--radius`(.5rem), 본문과 상세 창은 .75rem을 사용한다. 화면 너비가 38.75rem 이하면 본문은 .5rem으로 줄인다. 맨 위로 이동 버튼은 원형이다.
 
 ## Components
 
-- **Header / Footer** 주 메뉴는 기본 글자색을 유지한다. 현재 메뉴에는 글자 굵기 `800`, 녹색 밑줄(`.1875rem`)과 `aria-current="page"`를 적용한다. 다른 메뉴에 마우스를 올리면 얇은 녹색 밑줄(`.0625rem`)을 표시한다. 외부 링크는 아이콘과 접근 가능한 이름을 함께 제공한다. Family Site 메뉴는 바깥을 클릭하거나 포커스가 나가면 닫는다.
-- **맨 위로 이동** 메인을 제외한 페이지에서는 본문 오른쪽 바깥에 버튼을 배치한다. 화면 높이가 30rem을 넘으면 게시판과 404에서, 45rem 이상이면 검색 결과가 없는 화면에서 버튼을 숨긴다.
-- **메인** 로고 두 개와 구단 카드를 본문 왼쪽 위부터 배치한다. 새 콘텐츠를 추가할 수 있도록 오른쪽과 아래 공간을 남긴다. 로고 두 개를 합친 영역은 구단 카드 한 장과 같은 폭(`--home-card-width`)으로 맞춘다. 화면이 좁아지면 카드를 다음 줄로 넘긴다. 버튼은 고정하고 두 로고 이미지는 같은 각도에서 동시에 시작해 10초에 한 바퀴씩 일정한 속도로 회전한다. 구단 카드는 응답 전후 모두 기본 250 × 150px을 확보한다. 화면 너비가 38.75rem 이하면 카드 폭을 최대 23rem까지 늘린다. 순위와 다음 경기 영역에는 삼성 라이온즈의 파란색과 FC서울의 빨간색을 각각 적용한다.
-- **프로필** 기술 분류와 항목, 온라인 프로필을 같은 열에 맞춘다. 목록은 구분선과 줄바꿈으로 정리한다. 구분선 양쪽 여백은 .75rem이며 화면 너비가 38.75rem 이하면 .5rem으로 줄인다.
-- **PDF** 새 창에서 열기는 녹색 버튼, 다운로드는 테두리 버튼으로 구분한다. 미리보기는 최대 60rem이며 이력서와 경력기술서의 A4 비율로 로딩 공간을 확보한다.
-- **프로젝트 / 웹 게임** 미리보기는 16:10 영역에서 원본 비율을 유지하며 안쪽에 .5rem부터 .75rem까지 여백을 둔다. 작은 아이콘은 확대하지 않는다. 이미지 아래에 이름과 분류를 표시한다.
-- **검색** 프로젝트 페이지에만 `scrollbar-gutter: stable`을 적용해 검색하거나 상세 창을 열고 닫을 때 본문이 좌우로 움직이지 않도록 한다. 검색 결과 수를 입력창 옆에 표시하고 화면 낭독기로 알린다. 공간이 부족하면 결과 수를 다음 줄로 넘긴다. 검색 지우기 버튼을 누르면 입력창으로 돌아간다.
-- **상세 창** `dialog`를 사용한다. 스크린샷 선택 버튼은 최대 3열로 배치한다. 스크린샷을 바꿀 때 이미지 영역과 버튼의 위치를 유지한다. 선택한 항목은 녹색 배경과 `aria-pressed`로 구분한다.
-- **인프라** 저장소는 텍스트 링크로 PDF 버튼과 구분한다. 홈 서버 도면과 설명을 나란히 배치할 때 도면의 최대 너비는 35rem, 열 간격은 1.5rem부터 3rem이다. 상세 구성도와 자원 정보는 `details`와 `summary`로 펼친다. 서비스별 링크에서 해당 도면으로 이동한다.
-- **게시판 / 404** 공통 페이지 폭과 제목 위계를 사용한다. 준비 상태와 홈으로 돌아가는 동작을 구분한다.
+- **Header / Footer** 현재 메뉴는 기본 글자색을 유지하고 굵기 800, 녹색 밑줄(.1875rem), `aria-current="page"`를 적용한다. 마우스를 올린 다른 메뉴는 얇은 밑줄(.0625rem)로 구분한다. Family Site는 바깥을 클릭하거나 포커스가 나가면 닫는다.
+- **맨 위로 이동** 메인에서는 사용하지 않는다. 넓은 화면에서는 스크롤을 내리면 본문 오른쪽에 표시한다. 게시판과 404는 높이 30rem 초과, 검색 결과가 없으면 45rem 이상에서 숨긴다.
+- **메인** 왼쪽 위에 두 로고와 구단 카드를 배치하고 오른쪽과 아래는 비워 둔다. 버튼은 고정하고 두 로고는 같은 각도에서 동시에 시작해 10초에 한 바퀴씩 회전한다. 로고 영역과 카드 한 장의 기본 폭은 250px이다. 좁은 화면에서는 카드를 다음 줄로 넘기고 폭을 최대 23rem까지 늘린다. 카드 높이는 최소 150px이며 폭이 14rem 미만이면 순위를 팀명 아래에 표시한다. 순위와 다음 경기에는 각 구단 색을 쓴다. 로딩과 조회 실패는 구분한다.
+- **프로필** 기술 목록과 온라인 프로필의 시작점을 맞춘다. 같은 줄의 기술명만 점으로 구분한다.
+- **PDF** 새 창에서 열기는 녹색 버튼, 다운로드는 테두리 버튼으로 구분한다. 이력서와 경력기술서 미리보기는 최대 60rem이며 A4 비율을 유지한다.
+- **프로젝트 / 웹 게임** 16:10 영역 안에 .5rem 여백을 두고 원본 비율을 유지한다. 아래에 이름과 분류를 표시한다. 웹 게임에는 새 창 아이콘을 붙인다.
+- **검색** 프로젝트에만 `scrollbar-gutter: stable`을 적용한다. 결과 수를 입력창 옆에 표시하고 화면 낭독기로 알린다. 검색을 지우면 입력창으로 돌아간다.
+- **상세 창** `dialog`에서 스크린샷을 바꿀 때 이미지 영역과 버튼 위치를 유지한다. 선택 항목은 녹색 배경과 `aria-pressed`로 구분한다. 제목과 본문이 나뉜 문단은 첫 줄을 굵게 표시한다.
+- **인프라** 도면과 설명을 나란히 배치하고 상세 정보는 `details`로 펼친다. 홈 서버와 AWS 도면은 28rem, 그 외 클라우드 개요는 19rem, 상세 도면은 42rem 미만에서 도면만 좌우로 스크롤하고 안내를 표시한다.
+- **게시판 / 404** 준비 상태와 오류 문구는 중앙에 배치한다. 404는 홈으로 돌아가는 버튼을 제공한다.
 
 ### 인터랙션과 접근성
 
-- 마우스 효과는 `hover: hover`와 `pointer: fine`에서 적용한다. 색상 전환 시간은 150ms로 설정한다.
-- 버튼을 누르면 160ms 동안 크기를 줄인다. 상세 창은 180ms에 걸쳐 연다. 두 효과 모두 `--ease-out`을 적용한다.
-- 동작 줄이기 설정에서는 자동 회전과 부드러운 스크롤, 전환 효과를 끈다. 사용자가 선택한 로고는 개별적으로 재생하고 멈출 수 있다.
-- 첫 Tab에서 본문 바로가기를 제공한다. 키보드 포커스는 2px 외곽선으로 표시한다. Escape로 메뉴와 상세 창을 닫으면 열었던 항목으로 돌아간다.
-- 주요 버튼은 최소 높이 2.75rem을 확보한다. 일반 텍스트는 4.5:1 이상, 조작에 필요한 테두리와 포커스는 3:1 이상의 대비를 기준으로 한다.
+- 마우스 효과는 `hover: hover`와 `pointer: fine`에서 적용한다. 색상 전환은 150ms, 버튼 누름과 상세 창 열기는 `--ease-out`으로 각각 160ms, 180ms 동안 전환한다.
+- 동작 줄이기 설정에서는 자동 회전, 부드러운 스크롤과 전환 효과를 끈다. 로고는 개별 재생과 일시정지를 지원한다.
+- 첫 Tab에서 본문 바로가기를 제공한다. 포커스는 2px 외곽선으로 표시한다. Escape로 메뉴와 상세 창을 닫으면 열었던 항목으로 돌아간다.
+- 아이콘 링크에 접근 가능한 이름을 제공한다. 버튼과 검색창의 최소 높이는 `--control-height`(2.75rem)다. 글자 대비는 4.5:1 이상, 조작에 필요한 테두리와 포커스는 3:1 이상으로 맞춘다.
 
 ## Do's and Don'ts
 

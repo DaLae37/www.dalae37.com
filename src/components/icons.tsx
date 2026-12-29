@@ -41,3 +41,19 @@ export function ArrowIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function OpenIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M5 4h15v15h-2V7.41L5.71 19.71l-1.42-1.42L16.59 6H5Z" />
+    </svg>
+  );
+}
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
+      <path d="M11 3h2v10.59l4.3-4.3 1.4 1.42L12 17.41l-6.7-6.7 1.4-1.42 4.3 4.3V3ZM4 19h16v2H4Z" />
+    </svg>
+  );
+}

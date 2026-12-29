@@ -1,3 +1,4 @@
+import { DownloadIcon, OpenIcon } from "@/components/icons";
 import { resourceUrl } from "@/lib/resource";
 
 export function PdfActions({ path, title, openLabel }: { path: string; title: string; openLabel?: string }) {
@@ -10,12 +11,14 @@ export function PdfActions({ path, title, openLabel }: { path: string; title: st
         href={`${resourceUrl(path)}#view=FitH&zoom=page-width&navpanes=0&pagemode=none`}
         target="_blank"
         rel="noreferrer noopener"
-        aria-label={openLabel ? undefined : `${title} 새 창에서 보기`}
+        aria-label={`${openLabel ?? title} 새 창에서 보기`}
       >
         {openLabel ?? "새 창에서 보기"}
+        <OpenIcon />
       </a>
       <a className="button" href={`/resource${path}`} download={downloadName} aria-label={`${title} PDF 다운로드`}>
         PDF 다운로드
+        <DownloadIcon />
       </a>
     </>
   );

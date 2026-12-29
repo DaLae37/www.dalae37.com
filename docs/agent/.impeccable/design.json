@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T17:26:54.298Z",
+  "title": "Design System: www.dalae37.com",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "녹색",
+        "canonical": "#17653e",
+        "tonalRamp": [
+          "#010f06",
+          "#032f19",
+          "#0d5231",
+          "#2d764e",
+          "#549b71",
+          "#83be99",
+          "#b5dcc3",
+          "#e2f4e8"
+        ]
+      },
+      "accent-soft": {
+        "role": "secondary",
+        "displayName": "강조 배경",
+        "canonical": "#e1f1e6",
+        "tonalRamp": [
+          "#080c0a",
+          "#202923",
+          "#3c4940",
+          "#5c6a61",
+          "#7f8d84",
+          "#a5b2a9",
+          "#cbd3ce",
+          "#ecf0ed"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "녹색 위 글자",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "bg": {
+        "role": "background",
+        "displayName": "바깥 배경",
+        "canonical": "#e7eee8",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#242824",
+          "#414742",
+          "#626863",
+          "#858b86",
+          "#aab0ab",
+          "#ced2cf",
+          "#edefed"
+        ]
+      },
+      "content-bg": {
+        "role": "background",
+        "displayName": "본문 배경",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "surface": {
+        "role": "surface",
+        "displayName": "조작 요소 배경",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "media-bg": {
+        "role": "surface",
+        "displayName": "미리보기 배경",
+        "canonical": "#edf2ed",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242725",
+          "#424642",
+          "#636763",
+          "#868a86",
+          "#abafab",
+          "#cfd2cf",
+          "#edefed"
+        ]
+      },
+      "text": {
+        "role": "text",
+        "displayName": "본문",
+        "canonical": "#19271f",
+        "tonalRamp": [
+          "#080c0a",
+          "#1f2923",
+          "#3a4940",
+          "#5b6b61",
+          "#7d8e84",
+          "#a4b2a9",
+          "#cad4ce",
+          "#ebf0ed"
+        ]
+      },
+      "muted": {
+        "role": "text",
+        "displayName": "보조 글자",
+        "canonical": "#52635a",
+        "tonalRamp": [
+          "#080c0a",
+          "#1e2924",
+          "#394941",
+          "#5a6b62",
+          "#7c8e85",
+          "#a3b2aa",
+          "#c9d4ce",
+          "#ebf0ed"
+        ]
+      },
+      "line": {
+        "role": "border",
+        "displayName": "구분선",
+        "canonical": "#d8e2da",
+        "tonalRamp": [
+          "#090c0a",
+          "#222824",
+          "#3f4741",
+          "#606962",
+          "#838c85",
+          "#a8b0aa",
+          "#cdd3ce",
+          "#edefed"
+        ]
+      },
+      "frame-line": {
+        "role": "border",
+        "displayName": "본문 테두리",
+        "canonical": "#c3d2c7",
+        "tonalRamp": [
+          "#090c0a",
+          "#202923",
+          "#3c4940",
+          "#5d6a60",
+          "#808d83",
+          "#a6b1a9",
+          "#cbd3cd",
+          "#ecf0ed"
+        ]
+      },
+      "control-line": {
+        "role": "border",
+        "displayName": "조작 요소 테두리",
+        "canonical": "#738679",
+        "tonalRamp": [
+          "#080d09",
+          "#1e2a22",
+          "#394a3e",
+          "#596b5f",
+          "#7c8f82",
+          "#a2b3a7",
+          "#c9d4cc",
+          "#ebf0ec"
+        ]
+      },
+      "hint-bg": {
+        "role": "surface",
+        "displayName": "도움말 배경",
+        "canonical": "#20372a",
+        "tonalRamp": [
+          "#060d09",
+          "#1a2b21",
+          "#344b3e",
+          "#546d5e",
+          "#779081",
+          "#9eb4a7",
+          "#c6d5cc",
+          "#eaf0ec"
+        ]
+      },
+      "hint-text": {
+        "role": "text",
+        "displayName": "도움말 글자",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "pdf-shadow": {
+        "role": "neutral",
+        "displayName": "PDF 용지 그림자",
+        "canonical": "rgb(0 0 0 / 8%)",
+        "tonalRamp": [
+          "#0b0b0b14",
+          "#26262614",
+          "#45454514",
+          "#66666614",
+          "#89898914",
+          "#aeaeae14",
+          "#d1d1d114",
+          "#eeeeee14"
+        ]
+      },
+      "menu-shadow": {
+        "role": "neutral",
+        "displayName": "Family Site 그림자",
+        "canonical": "rgb(0 0 0 / 12%)",
+        "tonalRamp": [
+          "#0b0b0b1f",
+          "#2626261f",
+          "#4545451f",
+          "#6666661f",
+          "#8989891f",
+          "#aeaeae1f",
+          "#d1d1d11f",
+          "#eeeeee1f"
+        ]
+      },
+      "backdrop": {
+        "role": "neutral",
+        "displayName": "상세 창 뒤 배경",
+        "canonical": "rgb(7 19 12 / 65%)",
+        "tonalRamp": [
+          "#080c0aa6",
+          "#1f2923a6",
+          "#3b4940a6",
+          "#5c6a61a6",
+          "#7e8e84a6",
+          "#a5b2a9a6",
+          "#cad4cea6",
+          "#ebf0eda6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "title": {
+        "displayName": "페이지 제목",
+        "purpose": "각 페이지의 첫 제목"
+      },
+      "section": {
+        "displayName": "섹션 제목",
+        "purpose": "PDF 문서와 인프라 섹션"
+      },
+      "section-mobile": {
+        "displayName": "모바일 섹션 제목",
+        "purpose": "너비 38.75rem 이하의 섹션"
+      },
+      "project-title": {
+        "displayName": "작품명",
+        "purpose": "프로젝트와 웹 게임 목록의 이름"
+      },
+      "body": {
+        "displayName": "본문",
+        "purpose": "기술 목록과 인프라 자원 설명"
+      },
+      "navigation": {
+        "displayName": "주 메뉴",
+        "purpose": "다른 페이지로 이동하는 링크"
+      },
+      "navigation-current": {
+        "displayName": "현재 메뉴",
+        "purpose": "현재 페이지를 가리키는 링크"
+      },
+      "metadata": {
+        "displayName": "보조 설명",
+        "purpose": "프로젝트와 웹 게임의 분류"
+      },
+      "footer": {
+        "displayName": "푸터",
+        "purpose": "저작권과 외부 링크"
+      },
+      "button": {
+        "displayName": "버튼",
+        "purpose": "문서와 스크린샷 조작"
+      },
+      "brand": {
+        "displayName": "사이트 이름",
+        "purpose": "헤더의 DaLae37"
+      },
+      "team-league": {
+        "displayName": "리그명",
+        "purpose": "구단명 위의 리그 이름"
+      },
+      "team-label": {
+        "displayName": "순위 항목",
+        "purpose": "구단의 현재 순위 설명"
+      },
+      "team-schedule": {
+        "displayName": "일정 안내",
+        "purpose": "다음 경기가 없을 때의 안내"
+      },
+      "team-ranking": {
+        "displayName": "구단 순위",
+        "purpose": "구단별 색상으로 표시하는 순위"
+      }
+    },
+    "shadows": [
+      {
+        "name": "PDF 용지",
+        "value": "0 .125rem .5rem rgb(0 0 0 / 8%)",
+        "purpose": "미리보기 배경에서 용지를 구분한다."
+      },
+      {
+        "name": "Family Site",
+        "value": "0 .25rem .75rem rgb(0 0 0 / 12%)",
+        "purpose": "펼친 메뉴를 본문과 구분한다."
+      }
+    ],
+    "motion": [
+      {
+        "name": "도움말",
+        "value": "125ms ease",
+        "purpose": "아이콘 설명 표시"
+      },
+      {
+        "name": "색상 전환",
+        "value": "150ms ease",
+        "purpose": "주 메뉴 밑줄과 버튼, 링크"
+      },
+      {
+        "name": "버튼과 펼침 표시",
+        "value": "160ms cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "버튼 누름과 화살표 회전"
+      },
+      {
+        "name": "상세 창",
+        "value": "180ms cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "프로젝트 상세 창 열기"
+      },
+      {
+        "name": "로고 회전",
+        "value": "10s linear infinite",
+        "purpose": "DL과 Amazing 로고의 동시 회전"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "맨 위로 이동 버튼을 본문 끝에 배치",
+        "value": "84rem"
+      },
+      {
+        "name": "프로젝트 제목과 검색창을 한 줄에 배치",
+        "value": "60rem"
+      },
+      {
+        "name": "인프라 도면 세로 배치",
+        "value": "58rem"
+      },
+      {
+        "name": "주 메뉴 두 번째 줄",
+        "value": "56rem"
+      },
+      {
+        "name": "인프라 상세 표 세로 배치",
+        "value": "48rem"
+      },
+      {
+        "name": "모바일 여백과 문서 버튼",
+        "value": "38.75rem"
+      },
+      {
+        "name": "주 메뉴 두 줄, 프로필 링크 3열",
+        "value": "19.25rem"
+      },
+      {
+        "name": "스크린샷 선택 버튼 1열",
+        "value": "15rem"
+      },
+      {
+        "name": "구단 카드 내부 순위 줄바꿈",
+        "value": "14rem"
+      },
+      {
+        "name": "상세 도면 최소 너비",
+        "value": "42rem"
+      },
+      {
+        "name": "홈 서버와 AWS 도면 최소 너비",
+        "value": "28rem"
+      },
+      {
+        "name": "그 외 클라우드 도면 최소 너비",
+        "value": "19rem"
+      },
+      {
+        "name": "헤더 고정 해제 높이",
+        "value": "30rem"
+      },
+      {
+        "name": "빈 검색 결과의 맨 위로 이동 버튼 숨김 높이",
+        "value": "45rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "새 창에서 보기",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "PDF 문서를 새 창에서 연다.",
+      "html": "<button class=\"ds-button\" type=\"button\">새 창에서 보기<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M5 4h15v15h-2V7.41L5.71 19.71l-1.42-1.42L16.59 6H5Z\" /></svg></button>",
+      "css": ".ds-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--control-line, #738679); border-radius: .375rem; background: var(--surface, #ffffff); color: var(--text, #19271f); font: 600 .875rem/1.5 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(.23,1,.32,1); } .ds-button:active { transform: scale(.97); } .ds-button { border-color: var(--accent, #17653e); background: var(--accent, #17653e); color: var(--on-accent, #ffffff); } @media (hover: hover) and (pointer: fine) { .ds-button:hover { background: color-mix(in srgb, var(--accent, #17653e) 85%, var(--text, #19271f)); } } .ds-button:focus-visible { outline: .125rem solid var(--accent, #17653e); outline-offset: .1875rem; } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active { transform: none; } }"
+    },
+    {
+      "name": "PDF 다운로드",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "같은 문서의 다운로드 동작을 표시한다.",
+      "html": "<button class=\"ds-button\" type=\"button\">PDF 다운로드<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M11 3h2v10.59l4.3-4.3 1.4 1.42L12 17.41l-6.7-6.7 1.4-1.42 4.3 4.3V3ZM4 19h16v2H4Z\" /></svg></button>",
+      "css": ".ds-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--control-line, #738679); border-radius: .375rem; background: var(--surface, #ffffff); color: var(--text, #19271f); font: 600 .875rem/1.5 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(.23,1,.32,1); } .ds-button:active { transform: scale(.97); } @media (hover: hover) and (pointer: fine) { .ds-button:hover { border-color: var(--accent, #17653e); background: var(--accent-soft, #e1f1e6); color: var(--accent, #17653e); } } .ds-button:focus-visible { outline: .125rem solid var(--accent, #17653e); outline-offset: .1875rem; } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active { transform: none; } }"
+    },
+    {
+      "name": "프로젝트 검색",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "제목 또는 태그로 공개 프로젝트를 검색한다.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input type=\"search\" placeholder=\"제목 또는 태그 검색\" aria-label=\"프로젝트 검색\"></label>",
+      "css": ".ds-search { display: block; position: relative; width: min(100%,26rem); } .ds-search svg { position: absolute; top: 50%; left: .875rem; transform: translateY(-50%); width: 1.25rem; height: 1.25rem; stroke: var(--muted, #52635a); stroke-width: 2; stroke-linecap: round; fill: none; pointer-events: none; } .ds-search input { box-sizing: border-box; min-height: 2.75rem; width: 100%; padding: .5rem .875rem .5rem 2.625rem; border: 1px solid var(--control-line, #738679); border-radius: .375rem; background: var(--surface, #ffffff); color: var(--text, #19271f); caret-color: var(--accent, #17653e); font: 400 1rem/1.65 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; transition: border-color 150ms ease; } .ds-search input::placeholder { color: var(--muted, #52635a); opacity: 1; } .ds-search input:active { border-color: var(--accent, #17653e); } @media (hover: hover) and (pointer: fine) { .ds-search input:hover { border-color: var(--accent, #17653e); } } .ds-search input:focus-visible { outline: .125rem solid var(--accent, #17653e); outline-offset: .1875rem; } @media (prefers-reduced-motion: reduce) { .ds-search input { transition: none; } .ds-search input:active { transform: none; } }"
+    },
+    {
+      "name": "주 메뉴",
+      "kind": "nav",
+      "description": "현재 메뉴는 본문 글자색을 유지하고 굵기와 녹색 밑줄로 구분한다.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"주 메뉴\"><a href=\"/profile\">프로필</a><a href=\"/project\" aria-current=\"page\">프로젝트</a><a href=\"/infrastructure\">인프라</a><a href=\"/webgame\">웹 게임</a><a href=\"/board\">게시판</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(1.25rem,2.5vw,2.25rem); justify-content: center; } .ds-nav a { display: grid; place-items: center; color: var(--text, #19271f); font: 550 1rem/1.65 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; min-height: 2.75rem; padding-inline: .125rem; border-radius: .25rem; text-decoration: underline transparent; text-decoration-thickness: .0625rem; text-underline-offset: .5em; white-space: nowrap; transition: text-decoration-color 150ms ease; } .ds-nav a[aria-current] { font-weight: 800; text-decoration-color: var(--accent, #17653e); text-decoration-thickness: .1875rem; } .ds-nav a:active { text-decoration-color: var(--accent, #17653e); } @media (hover: hover) and (pointer: fine) { .ds-nav a:hover { text-decoration-color: var(--accent, #17653e); } } .ds-nav a:focus-visible { outline: .125rem solid var(--accent, #17653e); outline-offset: .1875rem; } @media (prefers-reduced-motion: reduce) { .ds-nav a { transition: none; } .ds-nav a:active { transform: none; } }"
+    },
+    {
+      "name": "스크린샷 선택",
+      "kind": "button",
+      "refersTo": "screenshot-selected",
+      "description": "DL Engine 상세 창에서 선택한 화면을 녹색으로 구분한다.",
+      "html": "<div class=\"ds-shots\" role=\"group\" aria-label=\"스크린샷 선택\"><button class=\"ds-button\" type=\"button\" aria-pressed=\"true\">DirectX 11 렌더링</button><button class=\"ds-button\" type=\"button\" aria-pressed=\"false\">Direct2D 렌더링</button></div>",
+      "css": ".ds-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var(--control-line, #738679); border-radius: .375rem; background: var(--surface, #ffffff); color: var(--text, #19271f); font: 600 .875rem/1.5 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms cubic-bezier(.23,1,.32,1); } .ds-button:active { transform: scale(.97); } .ds-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; } .ds-button { padding: .4375rem .5rem; text-wrap: balance; word-break: keep-all; } .ds-button[aria-pressed=\"true\"] { border-color: var(--accent, #17653e); background: var(--accent, #17653e); color: var(--on-accent, #ffffff); } .ds-button[aria-pressed=\"false\"] { background: var(--media-bg, #edf2ed); border-color: var(--line, #d8e2da); } @media (hover: hover) and (pointer: fine) { .ds-button[aria-pressed=\"false\"]:hover { border-color: var(--accent, #17653e); background: var(--accent-soft, #e1f1e6); color: var(--accent, #17653e); } } .ds-button:focus-visible { outline: .125rem solid var(--accent, #17653e); outline-offset: .1875rem; } @media (prefers-reduced-motion: reduce) { .ds-button { transition: none; } .ds-button:active { transform: none; } }"
+    },
+    {
+      "name": "기술 분류",
+      "kind": "custom",
+      "description": "기술명은 원래 표기로 표시하고 한 줄 안에서만 점으로 구분한다.",
+      "html": "<dl class=\"ds-profile\"><dt>Languages</dt><dd><ul role=\"list\"><li>C / C++</li><li>Python</li><li>Java</li><li>JavaScript / TypeScript</li><li>SQL</li></ul></dd></dl>",
+      "css": ".ds-profile { display: grid; grid-template-columns: 13rem minmax(0,1fr); gap: .5rem 1.5rem; align-items: baseline; margin: 0; border-top: 1px solid var(--frame-line, #c3d2c7); border-bottom: 1px solid var(--line, #d8e2da); padding: 1.125rem 0; font: 400 1rem/1.65 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; color: var(--text, #19271f); word-break: keep-all; overflow-wrap: anywhere; } .ds-profile dt { font-weight: 650; color: var(--accent, #17653e); } .ds-profile dd { margin: 0; } .ds-profile ul { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; overflow: clip; list-style: none; } .ds-profile li { position: relative; max-width: 100%; } .ds-profile li::before { position: absolute; content: \"\"; top: .73125em; left: -.84375rem; width: .1875rem; height: .1875rem; background: var(--control-line, #738679); border-radius: 50%; } @media (max-width: 56rem) { .ds-profile { grid-template-columns: minmax(0,1fr); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "www.dalae37.com 디자인 시스템",
+    "overview": "DaLae37의 프로필, 프로젝트, 인프라와 웹 게임을 소개하는 개인 홈페이지",
+    "keyCharacteristics": [
+      "메인에서는 DL과 Amazing 로고, 응원하는 구단을 함께 보여 준다.",
+      "프로젝트와 웹 게임은 실제 실행 화면, 인프라는 구성도와 요청 흐름을 중심으로 배치한다.",
+      "녹색과 Noto Sans KR을 유지한다. 색상과 굵기, 간격으로 정보의 순서를 구분한다."
+    ],
+    "rules": [],
+    "dos": [
+      "실제 로고, 스크린샷, 문서와 도면을 유지한다. 제목과 설명은 콘텐츠의 범위에 맞춘다.",
+      "동작을 알리거나 상태를 구분하는 데 필요한 애니메이션만 사용한다."
+    ],
+    "donts": [
+      "모든 항목을 카드나 배지로 감싸지 않는다. 섹션 구분을 위해 과한 그림자나 둥근 모서리를 사용하지 않는다.",
+      "큰 홍보 문구와 장식용 아이콘, 그라데이션, 발광, 반투명 유리 효과를 추가하지 않는다."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "4a09703adbcb8393f74f3c208940e0fe1f9850d61a04fb378733a9b3e45eee49"
+  }
+}

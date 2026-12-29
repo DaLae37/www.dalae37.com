@@ -18,13 +18,15 @@ const teams = [
 
 type Team = (typeof teams)[number];
 
-function TeamCardFallback({ team }: { team: Team }) {
+function TeamCardFallback({ team, failed = false }: { team: Team; failed?: boolean }) {
   return (
     <div
       className={`home-team-card-placeholder home-team-card-placeholder--${team.id}`}
-      aria-label={`${team.name} 카드`}
+      role="status"
+      aria-busy={!failed}
     >
       {team.name}
+      <span>{failed ? "구단 정보를 불러오지 못했습니다." : "구단 정보를 불러오는 중입니다."}</span>
     </div>
   );
 }
@@ -50,7 +52,7 @@ async function TeamCard({ team }: { team: Team }) {
       error instanceof Error ? error.message : "Unknown error",
     );
 
-    return <TeamCardFallback team={team} />;
+    return <TeamCardFallback team={team} failed />;
   }
 }
 
