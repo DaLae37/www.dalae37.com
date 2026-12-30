@@ -6,10 +6,10 @@ type Diagram = { title: string; steps: string[][]; image: string; fork?: boolean
 export function DiagramFrame({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="diagram-frame">
+      <p className="diagram-hint">좌우로 밀어 도면 전체 보기</p>
       <div className="infrastructure-diagram" role="region" aria-label={title} tabIndex={0}>
         {children}
       </div>
-      <p className="diagram-hint">좌우로 스크롤해 도면 전체를 볼 수 있습니다.</p>
     </div>
   );
 }

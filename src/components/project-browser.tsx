@@ -17,6 +17,13 @@ type ProjectBrowserProps = {
   projects: readonly ProjectBrowserItem[];
 };
 
+type ProjectDialogState = {
+  slug: string;
+  query: string;
+  scrollY: number;
+  viewportWidth: number;
+};
+
 function normalizeSearchText(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase("ko-KR");
 }
@@ -34,31 +41,63 @@ function ProjectTags({ project }: { project: ProjectBrowserItem }) {
 
 export function ProjectBrowser({ projects }: ProjectBrowserProps) {
   const [query, setQuery] = useState("");
-  const [selectedProject, setSelectedProject] = useState<ProjectBrowserItem | null>(null);
+  const [detail, setDetail] = useState<ProjectDialogState | null>(null);
   const [screenshotIndex, setScreenshotIndex] = useState(0);
   const searchRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const selectedProject = detail && projects.find((project) => project.slug === detail.slug);
 
   const filteredProjects = useMemo(() => {
     const terms = normalizeSearchText(query).trim().split(/\s+/).filter(Boolean);
 
-    if (terms.length === 0) {
-      return projects;
-    }
-
-    return projects.filter((project) => {
-      const searchableText = normalizeSearchText([
+    return projects.flatMap((project) => {
+      const visibleText = normalizeSearchText([
         project.title,
         project.classification.technology ?? "",
         project.classification.type,
+      ].join(" "));
+      const tags = [
         ...(project.searchTerms ?? []),
         ...project.repositories.flatMap((repository) => repository.topics),
-      ].join(" "));
+      ];
+      const matches = new Set<string>();
 
-      return terms.every((term) => searchableText.includes(term));
+      for (const term of terms) {
+        if (visibleText.includes(term)) {
+          continue;
+        }
+
+        const match = tags.find((tag) => normalizeSearchText(tag) === term)
+          ?? tags.find((tag) => normalizeSearchText(tag).includes(term));
+
+        if (!match) {
+          return [];
+        }
+
+        matches.add(match);
+      }
+
+      return [{ project, matchedTags: [...matches] }];
     });
   }, [projects, query]);
+
+  useEffect(() => {
+    const restoreDialog = () => {
+      const entry: ProjectDialogState | undefined = window.history.state?.projectDialog;
+
+      if (entry) {
+        setQuery(entry.query);
+        setScreenshotIndex(0);
+        setDetail(entry);
+      } else {
+        dialogRef.current?.close();
+      }
+    };
+
+    restoreDialog();
+    window.addEventListener("popstate", restoreDialog);
+    return () => window.removeEventListener("popstate", restoreDialog);
+  }, []);
 
   useEffect(() => {
     if (selectedProject && dialogRef.current && !dialogRef.current.open) {
@@ -95,17 +134,19 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
 
       {filteredProjects.length > 0 ? (
         <ul className="project-grid" id="project-results">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map(({ project, matchedTags }) => (
             <li key={project.slug}>
               <button
                 className="project-item"
+                id={`project-${project.slug}`}
                 type="button"
                 aria-controls="project-dialog"
                 aria-haspopup="dialog"
-                onClick={(event) => {
-                  lastTriggerRef.current = event.currentTarget;
+                onClick={() => {
+                  const entry = { slug: project.slug, query, scrollY: window.scrollY, viewportWidth: window.innerWidth };
+                  window.history.pushState({ ...window.history.state, projectDialog: entry }, "");
                   setScreenshotIndex(0);
-                  setSelectedProject(project);
+                  setDetail(entry);
                 }}
               >
                 <span className="project-media" data-compact={project.compactPreview}>
@@ -114,6 +155,9 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
                 <span className="project-content">
                   <strong className="project-title">{project.title}</strong>
                   <ProjectTags project={project} />
+                  {matchedTags.length > 0 ? (
+                    <span className="project-match">일치 태그 · {matchedTags.join(" · ")}</span>
+                  ) : null}
                 </span>
               </button>
             </li>
@@ -146,8 +190,32 @@ export function ProjectBrowser({ projects }: ProjectBrowserProps) {
           }
         }}
         onClose={() => {
-          setSelectedProject(null);
-          requestAnimationFrame(() => lastTriggerRef.current?.focus());
+          if (!detail || dialogRef.current?.open) {
+            return;
+          }
+
+          setDetail(null);
+
+          // Browser Back already consumed the dialog entry.
+          if (window.history.state?.projectDialog?.slug === detail.slug) {
+            window.history.back();
+          }
+
+          requestAnimationFrame(() => {
+            const trigger = document.getElementById(`project-${detail.slug}`);
+
+            if (!trigger) {
+              return;
+            }
+
+            if (detail.viewportWidth === window.innerWidth) {
+              window.scrollTo({ top: detail.scrollY, behavior: "instant" });
+            } else {
+              trigger.scrollIntoView({ block: "center", behavior: "instant" });
+            }
+
+            trigger.focus({ preventScroll: true });
+          });
         }}
       >
         {selectedProject ? (

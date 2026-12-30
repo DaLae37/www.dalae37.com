@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T17:26:54.298Z",
+  "generatedAt": "2026-12-30T00:08:35.099Z",
   "title": "Design System: www.dalae37.com",
   "extensions": {
     "colorMeta": {
@@ -379,6 +379,10 @@
         "value": "56rem"
       },
       {
+        "name": "PDF를 페이지와 함께 스크롤하는 최대 화면 너비 (주 입력 장치가 터치인 경우 항상 적용)",
+        "value": "56rem"
+      },
+      {
         "name": "인프라 상세 표 세로 배치",
         "value": "48rem"
       },
@@ -411,8 +415,12 @@
         "value": "19rem"
       },
       {
-        "name": "헤더 고정 해제 높이",
+        "name": "사이트 헤더 고정 해제와 프로젝트 상세 창 간격 축소 높이",
         "value": "30rem"
+      },
+      {
+        "name": "높이 30rem 이하에서 스크린샷과 선택 버튼을 나란히 배치하는 최소 너비",
+        "value": "35rem"
       },
       {
         "name": "빈 검색 결과의 맨 위로 이동 버튼 숨김 높이",
@@ -465,7 +473,7 @@
       "kind": "custom",
       "description": "기술명은 원래 표기로 표시하고 한 줄 안에서만 점으로 구분한다.",
       "html": "<dl class=\"ds-profile\"><dt>Languages</dt><dd><ul role=\"list\"><li>C / C++</li><li>Python</li><li>Java</li><li>JavaScript / TypeScript</li><li>SQL</li></ul></dd></dl>",
-      "css": ".ds-profile { display: grid; grid-template-columns: 13rem minmax(0,1fr); gap: .5rem 1.5rem; align-items: baseline; margin: 0; border-top: 1px solid var(--frame-line, #c3d2c7); border-bottom: 1px solid var(--line, #d8e2da); padding: 1.125rem 0; font: 400 1rem/1.65 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; color: var(--text, #19271f); word-break: keep-all; overflow-wrap: anywhere; } .ds-profile dt { font-weight: 650; color: var(--accent, #17653e); } .ds-profile dd { margin: 0; } .ds-profile ul { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; overflow: clip; list-style: none; } .ds-profile li { position: relative; max-width: 100%; } .ds-profile li::before { position: absolute; content: \"\"; top: .73125em; left: -.84375rem; width: .1875rem; height: .1875rem; background: var(--control-line, #738679); border-radius: 50%; } @media (max-width: 56rem) { .ds-profile { grid-template-columns: minmax(0,1fr); } }"
+      "css": ".ds-profile { display: grid; grid-template-columns: 13rem minmax(0,1fr); gap: .5rem 1.5rem; align-items: baseline; margin: 0; border-top: 1px solid var(--frame-line, #c3d2c7); border-bottom: 1px solid var(--line, #d8e2da); padding: 1.125rem 0; font: 400 1rem/1.65 \"Noto Sans KR\", \"Apple SD Gothic Neo\", sans-serif; color: var(--text, #19271f); word-break: keep-all; overflow-wrap: anywhere; } .ds-profile dt { font-weight: 650; color: var(--accent, #17653e); } .ds-profile dd { margin: 0; } .ds-profile ul { padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .375rem 1.5rem; overflow: clip; list-style: none; } .ds-profile li { position: relative; display: flex; flex-wrap: wrap; max-width: 100%; overflow-wrap: normal; } .ds-profile li::before { position: absolute; content: \"\"; top: .73125em; left: -.84375rem; width: .1875rem; height: .1875rem; background: var(--control-line, #738679); border-radius: 50%; } @media (max-width: 56rem) { .ds-profile { grid-template-columns: minmax(0,1fr); } }"
     }
   ],
   "narrative": {
@@ -489,6 +497,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "4a09703adbcb8393f74f3c208940e0fe1f9850d61a04fb378733a9b3e45eee49"
+    "digest": "1652730310d52435701d09d0e3bc27cbea90fa2d4e3e4281be74fbf6d6298675"
   }
 }

@@ -447,7 +447,13 @@ h2 { font-size: 1.25rem; }
   gap: .375rem calc(2 * var(--separator-space));
   overflow: clip;
 }
-.profile-skills li { position: relative; max-width: 100%; text-wrap: balance; }
+.profile-skills li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
 .profile-skills li::before {
   position: absolute;
   top: .825em;
@@ -503,6 +509,14 @@ h2 { font-size: 1.25rem; }
   color: var(--muted);
   text-align: center;
   word-break: keep-all;
+}
+@media (max-width: 56rem), (pointer: coarse) {
+  .pdf-viewer {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
 }
 
 .project-toolbar {
@@ -621,6 +635,13 @@ h2 { font-size: 1.25rem; }
   color: var(--muted);
   font-size: .9375rem;
 }
+.project-match {
+  display: block;
+  margin-top: .25rem;
+  color: var(--accent);
+  font-size: .875rem;
+  font-weight: 500;
+}
 .project-empty {
   display: grid;
   justify-items: center;
@@ -661,6 +682,7 @@ h2 { font-size: 1.25rem; }
   padding-block: 1.25rem;
   background: var(--surface);
 }
+.project-dialog-header > div { flex: 1; min-width: 0; }
 .project-dialog-header h2 { font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem); }
 .project-dialog-header form { flex: 0 0 auto; }
 .project-dialog-close { padding-inline: .875rem; }
@@ -795,13 +817,12 @@ h2 { font-size: 1.25rem; }
 .diagram-hint {
   display: none;
   margin: 0;
-  padding: .5rem .75rem;
-  border-top: 1px solid var(--line);
-  border-radius: 0 0 var(--radius) var(--radius);
+  padding: .375rem .625rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
   background: var(--media-bg);
   color: var(--muted);
   font-size: .875rem;
-  text-align: center;
 }
 .infra-home .diagram-frame, .infra-cloud .diagram-frame { container-name: overview; }
 .infra-cloud .diagram-frame:last-child { container-name: providers; }
@@ -1063,7 +1084,6 @@ h2 { font-size: 1.25rem; }
   .document-actions { flex-direction: column; }
   .footer-actions { justify-content: center; gap: .25rem .625rem; }
   .project-dialog-header { gap: .5rem; }
-  .project-dialog-header > div { min-width: 0; }
 }
 @container site (width < 15rem) {
   .project-search svg { display: none; }
@@ -1072,8 +1092,32 @@ h2 { font-size: 1.25rem; }
 }
 @media (max-height: 30rem) {
   html { scroll-padding-top: 1rem; }
-  .site-header, .project-dialog-header { position: static; }
-  .project-dialog { scroll-padding-top: 1rem; }
+  .site-header { position: static; }
+  .project-dialog { max-height: calc(100dvh - 1rem); scroll-padding-top: 4.5rem; }
+  .project-dialog-header { padding-block: .5rem; }
+  .project-dialog-header h2 { font-size: 1.25rem; }
+  .project-dialog-description { margin-top: 1rem; }
+
+  @container site (min-width: 35rem) {
+    .project-dialog-header > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .875rem; }
+    .project-dialog-header .project-tags { flex: 1 1 13rem; margin: 0; }
+    .project-dialog-body:has(.project-screenshots) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+      column-gap: 1.25rem;
+      padding-inline: 1.125rem;
+    }
+    .project-dialog-header, .project-dialog-description, .project-dialog-repositories { grid-column: 1 / -1; }
+    .project-dialog-media:has(+ .project-screenshots) {
+      height: min(59dvh, 14rem);
+      padding: .375rem;
+    }
+    .project-screenshots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-self: center;
+      margin-top: 0;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
